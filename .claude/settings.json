@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(npm view *)",
+      "Bash(node -e \"console.log\\('genkit:', require\\('genkit/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\('googleai:', require\\('@genkit-ai/googleai/package.json'\\).version\\)\")",
+      "Bash(cd /tmp/gxa && echo \"=== index.d.ts ===\" && cat package/index.d.ts 2>/dev/null | head -60; echo \"=== claude.d.ts \\(exports + model refs + media/output\\) ===\" && grep -nE \"export \\(const|declare|function\\)|GenerationCommonConfig|media|output|supports|reference|ModelReference|string\" package/claude.d.ts 2>/dev/null | head -60)",
+      "Read(//tmp/**)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/genkit/package.json'\\).version\\)\")",
+      "Bash(rm -rf gxa gxa23)",
+      "Bash(npm install *)",
+      "Bash(rm -rf gxa23)",
+      "Bash(ls -d gxa23)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/genkitx-anthropic/package.json'\\).version\\)\")",
+      "Bash(node -e \"const a=require\\('genkitx-anthropic'\\); console.log\\('default:', typeof a.default, '| claude4Sonnet:', !!a.claude4Sonnet, '| name:', a.claude4Sonnet && a.claude4Sonnet.name\\)\")",
+      "Bash(npm uninstall *)",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\('googleai present:', !!p.dependencies['@genkit-ai/googleai']\\); console.log\\('anthropic present:', p.dependencies['genkitx-anthropic']\\)\")"
+    ]
+  }
+}
