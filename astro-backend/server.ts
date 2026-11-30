@@ -38,33 +38,57 @@ app.get('/', (req, res) => {
   res.send('Astrology API is running...');
 });
 
-const PORT = process.env.PORT || 5000;
-
-const start = async () => {
-  await connectDB();
-
-  // Writes one document per minute for as long as this process runs.
-  const stopSnapshots = startMinuteSnapshots();
-
-  const server = app.listen(PORT, () => {
-    console.log(
-      `Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
-    );
+// Always answers 200 so the platform health check reflects process liveness;
+// the body says whether the database is actually up.
+app.get(['/health', '/api/health'], (req, res) => {
+  const readyState = mongoose.connection.readyState;
+  res.status(200).json({
+    ok: true,
+    db: readyState === 1 ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.round(process.uptime()),
   });
+});
 
-  const shutdown = async (signal: string) => {
-    console.log(`${signal} received, shutting down...`);
-    stopSnapshots();
-    server.close();
-    await mongoose.disconnect();
-    process.exit(0);
-  };
+const PORT = process.env.PORT || 5000;
+const RETRY_DELAY_MS = 10_000;
 
-  process.on('SIGINT', () => void shutdown('SIGINT'));
-  process.on('SIGTERM', () => void shutdown('SIGTERM'));
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+let stopSnapshots: (() => void) | undefined;
+
+const server = app.listen(PORT, () => {
+  console.log(
+    `Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
+  );
+});
+
+// Keep retrying instead of exiting: a database hiccup should not take the whole
+// API down, and the platform would otherwise restart-loop the service.
+const connectWithRetry = async () => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await connectDB();
+      // Writes one document per minute for as long as this process runs.
+      stopSnapshots = startMinuteSnapshots();
+      return;
+    } catch (error: any) {
+      console.error(
+        `MongoDB unavailable (attempt ${attempt}): ${error.message}. Retrying in ${RETRY_DELAY_MS / 1000}s.`
+      );
+      await sleep(RETRY_DELAY_MS);
+    }
+  }
 };
 
-start().catch((error) => {
-  console.error(`Failed to start server: ${error.message}`);
-  process.exit(1);
-});
+void connectWithRetry();
+
+const shutdown = async (signal: string) => {
+  console.log(`${signal} received, shutting down...`);
+  stopSnapshots?.();
+  server.close();
+  await mongoose.disconnect();
+  process.exit(0);
+};
+
+process.on('SIGINT', () => void shutdown('SIGINT'));
+process.on('SIGTERM', () => void shutdown('SIGTERM'));
