@@ -96,8 +96,9 @@ export async function pastLifeAnalysisAction(
       };
     }
 
+    // TODO(deploy-debug): revert to the friendly message once the cause is known.
     return {
-      message: 'An unexpected error occurred. Please try again later.',
+      message: `Debug: ${detail}`,
     };
   }
 }
