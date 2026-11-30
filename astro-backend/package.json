@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch server.ts",
+    "build": "tsc --noEmit",
     "start": "tsx server.ts",
     "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit"
@@ -16,14 +17,14 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.7.0",
-    "razorpay": "^2.9.6"
+    "razorpay": "^2.9.6",
+    "tsx": "^4.19.2"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
-    "tsx": "^4.19.2",
     "typescript": "^5"
   }
 }
