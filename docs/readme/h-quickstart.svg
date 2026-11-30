@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-labelledby="t">
+<title id="t">03 · Quick start — From a fresh clone to the first page in six commands</title>
+<style>.h{font:800 30px 'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif;fill:#1e1b4b;letter-spacing:-.4px}.t{font:700 17px 'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif;fill:#1e1b4b}.p{font:500 14.5px 'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif;fill:#43425a}.pb{font-weight:700;fill:#1e1b4b}.s{font:600 11px 'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif;letter-spacing:2.4px;fill:#7c6f9b}.n{font:600 12px 'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif;fill:#6b6485}.m{font:500 15px Consolas,'SFMono-Regular',Menlo,'Courier New',monospace}.e{font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}.card{fill:#f7f5ff;stroke:#e2dcf5}.ln{stroke:#e2dcf5}.ink{fill:#1e1b4b}.chip{fill:#efe9ff;stroke:#d8ccff}.acc{fill:#7c3aed}.acc2{fill:#0891b2}@media (prefers-color-scheme: dark){.h,.t,.ink,.pb{fill:#ece9ff}.p{fill:#b9b4d0}.s{fill:#8d86a8}.n{fill:#a49dc0}.card{fill:#191631;stroke:#332c5c}.ln{stroke:#332c5c}.chip{fill:#221d40;stroke:#3d3566}}@media (prefers-reduced-motion: reduce){*{animation:none!important}.mv{display:none}}@keyframes a0{0%,2.14%{transform:scaleX(0)}15.00%,94.00%{transform:scaleX(1)}100%{transform:scaleX(0)}}.a0{transform-box:fill-box;transform-origin:left center;animation:a0 7s cubic-bezier(.2,.8,.2,1) 0s infinite}@keyframes a1{0%,22.86%{opacity:0;transform:translateY(10px)}30.71%,94.00%{opacity:1;transform:none}100%{opacity:0;transform:none}}.a1{animation:a1 7s cubic-bezier(.2,.8,.2,1) 0s infinite}@keyframes a2{to{stroke-dashoffset:-16}}.a2{animation:a2 2s linear 0s infinite}</style>
+<defs></defs>
+<circle cx="34" cy="40" r="17" class="acc" opacity=".92"/>
+<text x="34" y="45" text-anchor="middle" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" fill="#ffffff">03</text>
+<text class="h" x="64" y="50">Quick start</text>
+<text class="p" x="64.5" y="76">From a fresh clone to the first page in six commands</text>
+<rect class="a0" x="64" y="86" width="150" height="3" rx="1.5" fill="#7c3aed"/>
+<g class="a1"><path d="M1130 46l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#a78bfa"/></g>
+<line x1="984" y1="64" x2="1150" y2="64" stroke="#a78bfa" stroke-opacity=".35" stroke-dasharray="2 6" class="a2"/>
+</svg>
