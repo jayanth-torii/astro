@@ -3,6 +3,29 @@ import { NextResponse } from 'next/server';
 // Diagnostic only: says whether this deployment can reach OpenAI, and never
 // returns the key itself.
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+export async function POST() {
+  try {
+    const { analyzePastLife } = await import('@/ai/flows/past-life-analysis-flow');
+    const result = await analyzePastLife({
+      birthDate: '2002-01-05',
+      birthTime: '05:03',
+      birthLocation: 'Yelahanka, Bengaluru',
+    });
+
+    return NextResponse.json({ ok: true, result });
+  } catch (error: any) {
+    return NextResponse.json({
+      ok: false,
+      errorName: error?.name,
+      error: String(error?.message || error),
+      stack: String(error?.stack || '')
+        .split('\n')
+        .slice(0, 10),
+    });
+  }
+}
 
 export async function GET() {
   const key = process.env.OPENAI_API_KEY;
