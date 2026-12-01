@@ -1,6 +1,13 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Image tools post a base64 data URI of a photo to a server action.
+    // The Next.js default is 1 MB, which silently rejects ordinary photos.
+    serverActions: {
+      bodySizeLimit: '4mb',
+    },
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

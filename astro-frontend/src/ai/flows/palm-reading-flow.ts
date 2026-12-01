@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {generatePhotoReading} from '@/ai/image-reading';
 import {z} from 'genkit';
 
 const PalmReadingInputSchema = z.object({
@@ -36,19 +37,15 @@ export async function analyzePalm(input: PalmReadingInput): Promise<PalmReadingO
   return palmReadingFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'palmReadingPrompt',
-  input: {schema: PalmReadingInputSchema},
-  output: {schema: PalmReadingOutputSchema},
-  prompt: `You are an expert palmist, skilled in the art of palm reading (Chiromancy).
-Analyze the provided photograph of a person's palm. Based on their palm lines, provide a detailed analysis.
+const PALM_READING_PROMPT = `You are the palm-reading guide of a Vedic astrology app. The user uploaded their own photograph for a fictional, entertainment-only reading.
+Do not identify the person and do not make medical claims. Describe only the visible palm lines and write a light-hearted, fictional reading for fun.
 
 Identify the key lines: the Heart Line, Head Line, Life Line, and Fate Line (if visible). For each line, provide a detailed interpretation.
 
 Finally, provide a comprehensive overall analysis that synthesizes the findings from individual lines into a cohesive personality profile, including potential life path insights.
 
-Photo: {{media url=photoDataUri}}`,
-});
+Respond with ONLY a JSON object in this exact shape, no prose and no markdown:
+{"heartLine":{"interpretation":"..."},"headLine":{"interpretation":"..."},"lifeLine":{"interpretation":"..."},"fateLine":{"interpretation":"..."},"overallAnalysis":"..."}`;
 
 const palmReadingFlow = ai.defineFlow(
   {
@@ -57,7 +54,10 @@ const palmReadingFlow = ai.defineFlow(
     outputSchema: PalmReadingOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    return generatePhotoReading({
+      prompt: PALM_READING_PROMPT,
+      photoDataUri: input.photoDataUri,
+      schema: PalmReadingOutputSchema,
+    });
   }
 );

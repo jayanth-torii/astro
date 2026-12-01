@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {generatePhotoReading} from '@/ai/image-reading';
 import {z} from 'genkit';
 
 const FaceReadingInputSchema = z.object({
@@ -48,20 +49,15 @@ export async function analyzeFace(input: FaceReadingInput): Promise<FaceReadingO
   return faceReadingFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'faceReadingPrompt',
-  input: {schema: FaceReadingInputSchema},
-  output: {schema: FaceReadingOutputSchema},
-  prompt: `You are an expert physiognomist, skilled in the art of face reading.
-Analyze the provided photograph of a person's face. Based on their facial features, provide a detailed analysis.
+const FACE_READING_PROMPT = `You are the face-reading guide of a Vedic astrology app. The user uploaded their own photograph for a fictional, entertainment-only reading.
+Do not identify the person and do not assess health, attractiveness or character. Describe only the visible facial features and write a light-hearted, fictional reading for fun.
 
 Identify the key features like face shape, forehead, eyes, nose, and lips. For each feature, provide the type and a brief interpretation.
 
 Finally, provide a comprehensive overall analysis that synthesizes the findings from individual features into a cohesive personality profile, including potential strengths, challenges, and life path insights.
 
-Photo: {{media url=photoDataUri}}`,
-});
-
+Respond with ONLY a JSON object in this exact shape, no prose and no markdown:
+{"faceShape":{"shape":"...","interpretation":"..."},"forehead":{"type":"...","interpretation":"..."},"eyes":{"type":"...","interpretation":"..."},"nose":{"type":"...","interpretation":"..."},"lips":{"type":"...","interpretation":"..."},"overallAnalysis":"..."}`;
 
 const faceReadingFlow = ai.defineFlow(
   {
@@ -70,7 +66,10 @@ const faceReadingFlow = ai.defineFlow(
     outputSchema: FaceReadingOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    return generatePhotoReading({
+      prompt: FACE_READING_PROMPT,
+      photoDataUri: input.photoDataUri,
+      schema: FaceReadingOutputSchema,
+    });
   }
 );

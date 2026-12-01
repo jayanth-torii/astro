@@ -1,5 +1,5 @@
 import { genkit } from 'genkit';
-import openAI, { gpt4oMini } from 'genkitx-openai';
+import openAI, { gpt4o, gpt4oMini } from 'genkitx-openai';
 
 /**
  * All AI flows in this app go through OpenAI models.
@@ -10,4 +10,12 @@ export const ai = genkit({
   model: gpt4oMini.withConfig({
     maxOutputTokens: 8000,
   }),
+});
+
+/**
+ * Image flows need the larger model: gpt-4o-mini returns no parseable output
+ * when a photo is combined with a nested structured-output schema.
+ */
+export const visionModel = gpt4o.withConfig({
+  maxOutputTokens: 8000,
 });
