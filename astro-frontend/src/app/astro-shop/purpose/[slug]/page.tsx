@@ -4,6 +4,8 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +15,18 @@ const purposeDisplayNames: Record<string, string> = {
     love: 'Love & Relationship',
     protection: 'Protection',
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const name = purposeDisplayNames[slug];
+  if (!name) return { title: 'Not found', robots: { index: false } };
+  return pageMetadata({
+    title: `${name} Gemstones, Bracelets & Yantras`,
+    description: `Astrology products chosen for ${name.toLowerCase()}: gemstones, bracelets, rudraksha and yantras from the Astro Shop.`,
+    path: `/astro-shop/purpose/${slug}`,
+    keywords: [`${name.toLowerCase()} gemstones`, `${name.toLowerCase()} bracelet`],
+  });
+}
 
 export default async function PurposePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

@@ -4,11 +4,24 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 const unslugify = (slug: string) => {
     return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const name = unslugify(slug);
+  return pageMetadata({
+    title: `Buy ${name} Online | Astro Shop`,
+    description: `Shop authentic ${name.toLowerCase()} for astrology, healing and spiritual well-being at the Astro Shop.`,
+    path: `/astro-shop/category/${slug}`,
+    keywords: [`buy ${name.toLowerCase()} online`, `astrology ${name.toLowerCase()}`],
+  });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {

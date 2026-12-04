@@ -1,12 +1,7 @@
-import type { Metadata } from 'next';
+import type React from 'react';
+import { routeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Referral Program - Jyotishyaloka',
-  description: 'Refer friends and family to earn reward points.',
-  alternates: {
-    canonical: 'https://jyotishyaloka.vercel.app/referral',
-  },
-};
+export const metadata = routeMetadata('/referral');
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

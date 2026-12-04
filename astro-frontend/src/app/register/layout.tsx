@@ -1,12 +1,7 @@
-import React from 'react';
-import type { Metadata } from 'next';
+import type React from 'react';
+import { noIndexMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata = noIndexMetadata('Create Account');
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

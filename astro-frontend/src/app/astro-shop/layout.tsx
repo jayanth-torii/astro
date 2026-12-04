@@ -1,12 +1,7 @@
-import type { Metadata } from 'next';
+import type React from 'react';
+import { routeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Astro Shop - Jyotishyaloka',
-  description: 'Shop authentic gemstones, rudraksha, yantras, and spiritual items.',
-  alternates: {
-    canonical: 'https://jyotishyaloka.vercel.app/astro-shop',
-  },
-};
+export const metadata = routeMetadata('/astro-shop');
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
