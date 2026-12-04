@@ -1,64 +1,117 @@
 import Link from 'next/link';
-import { Logo } from '@/lib/icons';
-import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Youtube, ArrowRight } from 'lucide-react';
+import { SITE } from '@/lib/seo';
+
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      { href: '/horoscope', label: 'Daily Horoscope' },
+      { href: '/kundli-matching', label: 'Kundli Matching' },
+      { href: '/astrologers', label: 'Talk to an Astrologer' },
+      { href: '/live-sessions', label: 'Live Sessions' },
+      { href: '/tools', label: 'Free Calculators' },
+    ],
+  },
+  {
+    title: 'Shop & Rewards',
+    links: [
+      { href: '/astro-shop', label: 'Astro Shop' },
+      { href: '/astro-shop/purpose/money', label: 'Money Magnet' },
+      { href: '/astro-shop/purpose/love', label: 'Love & Relationship' },
+      { href: '/karma-points', label: 'Karma Points' },
+      { href: '/referral', label: 'Refer & Earn' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '#', label: 'About Us' },
+      { href: '#', label: 'Contact' },
+      { href: '#', label: 'Privacy Policy' },
+      { href: '#', label: 'Terms of Service' },
+    ],
+  },
+];
+
+const socials = [
+  { href: '#', label: 'Facebook', icon: Facebook },
+  { href: '#', label: 'Twitter', icon: Twitter },
+  { href: '#', label: 'Instagram', icon: Instagram },
+  { href: '#', label: 'YouTube', icon: Youtube },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-[#042338] text-[white]">
-      <div className="container mx-auto py-12 px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center space-x-2">
-              <img
-    src="/logo.svg"
-    alt="AstroSights Logo"
-    className="h-8 w-8 object-contain"
-  />
-              <span className="font-bold text-xl font-headline">
-                AstroSights
+    <footer className="night relative isolate overflow-hidden">
+      <div className="aurora aurora-night" />
+      <div className="stars" />
+      <div className="container mx-auto px-4 pb-8 pt-12 md:px-6 md:pt-16">
+        <div className="glass-night mb-10 flex flex-col items-start justify-between gap-4 rounded-3xl border p-6 md:flex-row md:items-center md:p-8">
+          <div>
+            <p className="eyebrow !text-primary">Your first consultation</p>
+            <h2 className="mt-2 font-headline text-2xl font-extrabold md:text-3xl">
+              Ask the stars <span className="text-gold">anything</span>
+            </h2>
+            <p className="mt-1 text-sm text-white/70">Talk to an expert Vedic astrologer, any time of the day.</p>
+          </div>
+          <Link
+            href="/astrologers"
+            className="press inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground"
+          >
+            Talk to Astrologer <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className="flex min-h-11 items-center gap-2.5">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40">
+                <img src="/logo.svg" alt="" className="h-7 w-7 object-contain" />
+              </span>
+              <span className="font-headline text-xl font-extrabold">
+                <span className="text-gold">Jyothishya</span> Loka
               </span>
             </Link>
-            <p className="text-sm text-footer-foreground/80">
-              Your trusted guide to the cosmos. Find clarity and direction with
-              our expert astrologers.
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/65">
+              Your trusted guide to the cosmos: honest Vedic readings, free Kundli tools and expert astrologers.
             </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4 uppercase tracking-wider">Quick Links</h4>
-             <ul className="space-y-2 text-sm">
-              <li><Link href="/astrologers" className="text-footer-foreground/80 hover:text-primary transition-colors">Talk to an Astrologer</Link></li>
-              <li><Link href="/horoscope" className="text-footer-foreground/80 hover:text-primary transition-colors">Daily Horoscope</Link></li>
-              <li><Link href="/astro-shop" className="text-footer-foreground/80 hover:text-primary transition-colors">Astro Shop</Link></li>
-              <li><Link href="/tools" className="text-footer-foreground/80 hover:text-primary transition-colors">Astrology Tools</Link></li>
-              <li><Link href="/wallet" className="text-footer-foreground/80 hover:text-primary transition-colors">Wallet</Link></li>
-              <li><Link href="/referral" className="text-footer-foreground/80 hover:text-primary transition-colors">Refer a Friend</Link></li>
-              <li><Link href="/karma-points" className="text-footer-foreground/80 hover:text-primary transition-colors">Karma Points</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4 uppercase tracking-wider">Company</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors">Contact</Link></li>
-              <li><Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors">Privacy Policy</Link></li>
-              <li><Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors">Terms of Service</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4 uppercase tracking-wider ">Connect With Us</h4>
-            <div className="flex space-x-4">
-              <Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors"><Facebook  className="h-6 w-6" /></Link>
-              <Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors"><Twitter className="h-6 w-6" /></Link>
-              <Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors"><Instagram className="h-6 w-6" /></Link>
-              <Link href="#" className="text-footer-foreground/80 hover:text-primary transition-colors"><Youtube className="h-6 w-6" /></Link>
+            <div className="mt-4 flex gap-1">
+              {socials.map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="state-layer grid h-11 w-11 place-items-center rounded-full text-white/70 hover:text-primary"
+                >
+                  <Icon className="h-5 w-5" />
+                </Link>
+              ))}
             </div>
           </div>
+
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">{col.title}</h3>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link
+                      href={l.href}
+                      className="flex min-h-11 items-center text-sm text-white/70 transition-colors hover:text-white md:min-h-9"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="mt-10 border-t border-footer-foreground/20 pt-6 text-center text-sm text-footer-foreground/60">
-          <p>&copy; {new Date().getFullYear()} AstroSights. All rights reserved.</p>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-center text-xs text-white/50 md:flex-row md:text-left">
+          <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <p>Readings are guidance, not a substitute for professional advice.</p>
         </div>
       </div>
     </footer>

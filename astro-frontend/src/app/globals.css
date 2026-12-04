@@ -2,83 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   JYOTHISHYA LOKA — DESIGN SYSTEM ("Celestial aurora glass")
+   ---------------------------------------------------------------------------
+   Every shadcn component and page resolves its colour from these HSL tokens,
+   so one change here re-skins the whole site. Palette is taken from the logo:
+   deep night indigo + temple gold on a warm ivory page.
+
+     --background / --foreground   ivory page / indigo ink
+     --primary                     gold (fills, icons, large headings)
+     --night / --night-2           always-dark surfaces (header, footer, hero panels)
+     --gold-soft                   tonal gold container (M3 "secondary container")
+   Do not hardcode hex colours in pages; add a token here instead.
+   ═══════════════════════════════════════════════════════════════════════════ */
 @layer base {
   :root {
-    --background: 270 50% 98%;
-    --foreground: 270 30% 25%;
+    --background: 40 40% 98%;
+    --foreground: 232 47% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 270 30% 25%;
+    --card-foreground: 232 47% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 270 30% 25%;
-    --primary: 45 95% 53%;
-    --primary-foreground: 270 30% 25%;
-    --secondary: 270 50% 95%;
-    --secondary-foreground: 270 30% 35%;
-    --muted: 270 50% 97%;
-    --muted-foreground: 270 30% 55%;
-    --accent: 270 50% 90%;
-    --accent-foreground: 270 30% 15%;
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 232 47% 15%;
+    --primary: 40 90% 48%;
+    --primary-foreground: 232 50% 12%;
+    --secondary: 232 45% 96%;
+    --secondary-foreground: 232 40% 22%;
+    --muted: 236 35% 96%;
+    --muted-foreground: 232 16% 40%;
+    --accent: 44 90% 93%;
+    --accent-foreground: 232 47% 15%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 270 50% 90%;
-    --input: 270 50% 90%;
-    --ring: 45 95% 53%;
-    --chart-1: 45 95% 53%;
-    --chart-2: 270 50% 60%;
-    --chart-3: 270 50% 70%;
-    --chart-4: 45 95% 70%;
-    --chart-5: 270 50% 80%;
-    --radius: 0.5rem;
-    --sidebar-background: 270 50% 97%;
-    --sidebar-foreground: 270 30% 25%;
-    --sidebar-primary: 45 95% 53%;
-    --sidebar-primary-foreground: 270 30% 25%;
-    --sidebar-accent: 270 50% 92%;
-    --sidebar-accent-foreground: 270 30% 20%;
-    --sidebar-border: 270 50% 90%;
-    --sidebar-ring: 45 95% 53%;
-    --header-background: 270 40% 96%;
-    --header-foreground: 270 30% 25%;
-    --footer-background: 270 40% 96%;
-    --footer-foreground: 270 30% 25%;
+    --border: 232 28% 90%;
+    --input: 232 24% 86%;
+    --ring: 40 90% 48%;
+    --chart-1: 40 90% 48%;
+    --chart-2: 232 55% 45%;
+    --chart-3: 262 50% 58%;
+    --chart-4: 174 55% 38%;
+    --chart-5: 14 80% 55%;
+    --radius: 1rem;
+    --sidebar-background: 236 35% 97%;
+    --sidebar-foreground: 232 47% 15%;
+    --sidebar-primary: 40 90% 48%;
+    --sidebar-primary-foreground: 232 50% 12%;
+    --sidebar-accent: 44 90% 93%;
+    --sidebar-accent-foreground: 232 47% 15%;
+    --sidebar-border: 232 28% 90%;
+    --sidebar-ring: 40 90% 48%;
+    --header-background: 226 64% 9%;
+    --header-foreground: 40 30% 96%;
+    --footer-background: 226 64% 7%;
+    --footer-foreground: 40 30% 96%;
+
+    /* Celestial extras */
+    --night: 226 64% 8%;
+    --night-2: 232 50% 14%;
+    --gold-soft: 44 90% 93%;
+    --gold-ink: 36 85% 32%;
+    --aurora-1: 40 95% 62%;
+    --aurora-2: 262 70% 70%;
+    --aurora-3: 220 85% 66%;
+    --aurora-4: 330 70% 72%;
+    --shadow-soft: 0 1px 2px hsl(232 47% 15% / 0.06), 0 2px 8px hsl(232 47% 15% / 0.05);
+    --shadow-lift: 0 10px 30px -10px hsl(232 47% 15% / 0.22), 0 2px 6px hsl(232 47% 15% / 0.06);
+    --shadow-glow: 0 0 0 1px hsl(40 90% 48% / 0.25), 0 12px 40px -12px hsl(40 90% 48% / 0.45);
+
+    /* Material 3 motion + state tokens */
+    --m3-dur-short: 200ms;
+    --m3-dur-medium: 300ms;
+    --m3-dur-long: 500ms;
+    --m3-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --m3-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --m3-state-hover: 0.08;
+    --m3-state-press: 0.12;
+    --m-nav-h: 80px;
+    --header-h: 64px;
   }
   .dark {
-    --background: 270 15% 15%;
-    --foreground: 270 20% 90%;
-    --card: 270 15% 18%;
-    --card-foreground: 270 20% 90%;
-    --popover: 270 15% 18%;
-    --popover-foreground: 270 20% 90%;
-    --primary: 45 95% 53%;
-    --primary-foreground: 270 30% 25%;
-    --secondary: 270 15% 25%;
-    --secondary-foreground: 270 20% 90%;
-    --muted: 270 15% 22%;
-    --muted-foreground: 270 20% 70%;
-    --accent: 270 20% 30%;
-    --accent-foreground: 270 20% 95%;
+    --background: 228 45% 7%;
+    --foreground: 40 30% 94%;
+    --card: 230 40% 11%;
+    --card-foreground: 40 30% 94%;
+    --popover: 230 40% 11%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 42 92% 56%;
+    --primary-foreground: 232 50% 10%;
+    --secondary: 230 30% 17%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 230 30% 15%;
+    --muted-foreground: 230 18% 72%;
+    --accent: 38 40% 20%;
+    --accent-foreground: 40 30% 94%;
     --destructive: 0 63% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 270 15% 30%;
-    --input: 270 15% 30%;
-    --ring: 45 95% 53%;
-    --chart-1: 45 95% 53%;
-    --chart-2: 270 40% 60%;
-    --chart-3: 270 40% 50%;
-    --chart-4: 45 85% 60%;
-    --chart-5: 270 40% 70%;
-    --sidebar-background: 270 15% 12%;
-    --sidebar-foreground: 270 20% 90%;
-    --sidebar-primary: 45 95% 53%;
-    --sidebar-primary-foreground: 270 30% 25%;
-    --sidebar-accent: 270 20% 30%;
-    --sidebar-accent-foreground: 270 20% 95%;
-    --sidebar-border: 270 15% 30%;
-    --sidebar-ring: 45 95% 53%;
-    --header-background: 270 15% 12%;
-    --header-foreground: 270 20% 90%;
-    --footer-background: 270 15% 12%;
-    --footer-foreground: 270 20% 90%;
+    --border: 230 25% 20%;
+    --input: 230 25% 24%;
+    --ring: 42 92% 56%;
+    --chart-1: 42 92% 56%;
+    --chart-2: 226 70% 66%;
+    --chart-3: 262 60% 70%;
+    --chart-4: 174 55% 50%;
+    --chart-5: 14 80% 62%;
+    --sidebar-background: 228 45% 8%;
+    --sidebar-foreground: 40 30% 94%;
+    --sidebar-primary: 42 92% 56%;
+    --sidebar-primary-foreground: 232 50% 10%;
+    --sidebar-accent: 230 30% 17%;
+    --sidebar-accent-foreground: 40 30% 94%;
+    --sidebar-border: 230 25% 20%;
+    --sidebar-ring: 42 92% 56%;
+    --header-background: 228 50% 6%;
+    --header-foreground: 40 30% 94%;
+    --footer-background: 228 50% 5%;
+    --footer-foreground: 40 30% 94%;
+    --gold-soft: 38 40% 18%;
+    --gold-ink: 42 92% 66%;
   }
 }
 
@@ -131,4 +170,293 @@
       background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
     }
   }
-  
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRIMITIVES — aurora glass (Pathora) on Genesis-style tokens.
+   All inside @layer components, so a Tailwind utility on the same element wins
+   (no "unlayered CSS beats utilities" trap).
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Drifting four-colour gradient field. Parent needs `relative isolate overflow-hidden`. */
+  .aurora {
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 42% at 18% 22%, hsl(var(--aurora-1) / 0.38), transparent 70%),
+      radial-gradient(34% 40% at 82% 18%, hsl(var(--aurora-2) / 0.32), transparent 70%),
+      radial-gradient(40% 44% at 70% 82%, hsl(var(--aurora-3) / 0.30), transparent 70%),
+      radial-gradient(30% 36% at 22% 86%, hsl(var(--aurora-4) / 0.22), transparent 70%);
+    filter: blur(24px) saturate(1.1);
+    animation: aurora-drift 22s var(--m3-ease-standard) infinite alternate;
+  }
+  .aurora-night {
+    opacity: 0.55;
+    mix-blend-mode: screen;
+  }
+
+  /* Starfield for night panels: pure CSS, no image request. */
+  .stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, hsl(0 0% 100% / 0.8), transparent),
+      radial-gradient(1px 1px at 72% 32%, hsl(0 0% 100% / 0.7), transparent),
+      radial-gradient(1.5px 1.5px at 38% 74%, hsl(44 100% 80% / 0.9), transparent),
+      radial-gradient(1px 1px at 88% 66%, hsl(0 0% 100% / 0.6), transparent),
+      radial-gradient(1px 1px at 55% 12%, hsl(0 0% 100% / 0.5), transparent),
+      radial-gradient(1.5px 1.5px at 6% 58%, hsl(44 100% 80% / 0.7), transparent),
+      radial-gradient(1px 1px at 94% 8%, hsl(0 0% 100% / 0.7), transparent);
+    background-size: 340px 340px;
+    opacity: 0.8;
+  }
+
+  /* Frosted panel. Best over .aurora or an image. */
+  .glass {
+    background: hsl(var(--card) / 0.66);
+    border: 1px solid hsl(0 0% 100% / 0.55);
+    box-shadow: var(--shadow-soft), inset 0 1px 0 hsl(0 0% 100% / 0.6);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  }
+  .glass-night {
+    background: hsl(var(--night) / 0.72);
+    border-color: hsl(40 90% 70% / 0.14);
+    color: hsl(var(--header-foreground));
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  }
+  .night {
+    background: hsl(var(--night));
+    color: hsl(var(--header-foreground));
+  }
+
+  /* Gold bloom behind a focal element. */
+  .glow { box-shadow: var(--shadow-glow); }
+
+  /* Gold gradient text for display headings (large text: 3:1 is enough). */
+  .text-gold {
+    background: linear-gradient(100deg, hsl(36 85% 40%), hsl(44 95% 52%) 45%, hsl(36 85% 40%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .night .text-gold, .glass-night .text-gold {
+    background-image: linear-gradient(100deg, hsl(40 90% 62%), hsl(48 100% 78%) 45%, hsl(40 90% 62%));
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: hsl(var(--gold-ink));
+  }
+
+  /* M3 card: tonal surface, 16dp radius, lifts on hover (pointer devices only). */
+  .m3-card {
+    position: relative;
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-soft);
+    transition:
+      transform var(--m3-dur-medium) var(--m3-ease-standard),
+      box-shadow var(--m3-dur-medium) var(--m3-ease-standard),
+      border-color var(--m3-dur-medium) var(--m3-ease-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .m3-card-link:hover .m3-card,
+    a.m3-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+      border-color: hsl(var(--primary) / 0.45);
+    }
+  }
+
+  /* Icon container: M3 tonal "secondary container". */
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 0.875rem;
+    background: hsl(var(--gold-soft));
+    color: hsl(var(--gold-ink));
+  }
+
+  /* JS-free staggered entrance. Paints on the first frame (no SSR opacity:0 trap). */
+  .rise {
+    animation: rise var(--m3-dur-long) var(--m3-ease-emphasized) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+
+  /* M3 state layer: hover/press tint in currentColor, no palette entry needed. */
+  .state-layer { position: relative; overflow: hidden; isolation: isolate; }
+  .state-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3-dur-short) var(--m3-ease-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .state-layer:hover::after { opacity: var(--m3-state-hover); }
+  }
+  .state-layer:active::after { opacity: var(--m3-state-press); }
+
+  /* Tactile press. */
+  .press { transition: transform var(--m3-dur-short) var(--m3-ease-standard); }
+  .press:active { transform: scale(0.97); }
+
+  /* Horizontal rail (M3 carousel): snap, momentum, hidden scrollbar. */
+  .rail {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { scroll-snap-align: start; }
+
+  /* ── M3 navigation bar (phones only; see MOBILE LAYER) ───────────────── */
+  .m-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    /* Below the header (50) and Radix overlays (50): an open drawer's scrim must cover the bar. */
+    z-index: 40;
+    display: none;
+    height: calc(var(--m-nav-h) + env(safe-area-inset-bottom));
+    padding: 0 max(0.25rem, env(safe-area-inset-left)) env(safe-area-inset-bottom) max(0.25rem, env(safe-area-inset-right));
+    background: hsl(var(--background) / 0.92);
+    border-top: 1px solid hsl(var(--border));
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .m-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 12px;
+    padding-bottom: 16px;
+    color: hsl(var(--muted-foreground));
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--m3-dur-short) var(--m3-ease-standard), transform var(--m3-dur-short) var(--m3-ease-standard);
+  }
+  .m-nav-item:active { transform: scale(0.96); }
+  .m-nav-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 32px;
+    border-radius: 9999px;
+  }
+  /* Indicator pill sits behind the icon and grows from the centre, so the label never moves. */
+  .m-nav-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: hsl(var(--gold-soft));
+    transform: scaleX(0.4);
+    opacity: 0;
+    transition: transform var(--m3-dur-medium) var(--m3-ease-emphasized), opacity var(--m3-dur-short) var(--m3-ease-standard);
+  }
+  .m-nav-icon > svg { position: relative; width: 24px; height: 24px; stroke-width: 1.8; transition: stroke-width var(--m3-dur-short); }
+  .m-nav-label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .m-nav-item[aria-current='page'] { color: hsl(var(--foreground)); }
+  .m-nav-item[aria-current='page'] .m-nav-icon { color: hsl(var(--gold-ink)); }
+  .m-nav-item[aria-current='page'] .m-nav-icon::before { transform: scaleX(1); opacity: 1; }
+  .m-nav-item[aria-current='page'] .m-nav-icon > svg { stroke-width: 2.5; }
+  .m-nav-item[aria-current='page'] .m-nav-label { font-weight: 800; }
+
+  /* ── M3 modal navigation drawer rows ──────────────────────────────────── */
+  .m-drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 56px;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: hsl(var(--foreground));
+  }
+  .m-drawer-item > svg { width: 22px; height: 22px; color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+  .m-drawer-item[aria-current='page'] { background: hsl(var(--gold-soft)); font-weight: 800; }
+  .m-drawer-item[aria-current='page'] > svg { color: hsl(var(--gold-ink)); }
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(3%, -2%, 0) rotate(6deg) scale(1.05); }
+  100% { transform: translate3d(-3%, 2%, 0) rotate(-4deg) scale(1.02); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--rise-y, 14px)); filter: blur(var(--rise-blur, 4px)); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE LAYER — Material 3 behaviour on phones. Desktop (>= 768px) unaffected
+   except where a rule is explicitly global (reduced motion).
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  /* Remove the ~300ms double-tap-zoom wait on controls; pinch-zoom still works. */
+  a, button, input, select, textarea, label, [role='button'], [role='tab'] { touch-action: manipulation; }
+  /* `clip`, not `hidden`: hidden would create a scroll container and un-stick the header. */
+  body { overflow-x: clip; }
+}
+
+@media (max-width: 767.98px) {
+  html { scroll-padding-top: calc(var(--header-h) + 8px); -webkit-tap-highlight-color: transparent; }
+  .m-nav { display: flex; }
+  /* Reserve room so the last content and the footer clear the bar. */
+  .has-m-nav { padding-bottom: calc(var(--m-nav-h) + env(safe-area-inset-bottom)); }
+
+  /* iOS zooms into inputs under 16px; keep them at 16px on touch Safari only. */
+  @supports (-webkit-touch-callout: none) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+
+  /* Safe-area for content that touches the screen edges. */
+  .safe-x { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+}
+
+/* Phone held sideways: an 80dp bar would eat too much height. */
+@media (max-width: 767.98px) and (max-height: 480px) {
+  :root { --m-nav-h: 56px; }
+  .m-nav-item { padding-top: 4px; padding-bottom: 4px; }
+  .m-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
+  .rise { animation-duration: 1ms; }
+  .press:active, .m-nav-item:active { transform: none; }
+}

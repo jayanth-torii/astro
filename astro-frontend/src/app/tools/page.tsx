@@ -28,6 +28,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import Link from 'next/link';
+import type * as React from 'react';
 
 const tools = [
   {
@@ -139,7 +140,7 @@ const tools = [
   {
     title: 'Kundli / Birth Chart',
     description: 'Generate your detailed birth chart or Kundli.',
-    link: '/kundli',
+    link: '/tools/kundli',
     icon: Orbit,
     status: 'live',
   },
@@ -176,53 +177,56 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <header className="mb-8 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-primary mb-2 font-headline">
-          Astrology &amp; Numerology Tools
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          Explore our free calculators to get instant insights and answers.
-        </p>
+    <div>
+      <header className="relative isolate overflow-hidden">
+        <div className="aurora" />
+        <div className="container mx-auto px-4 pb-6 pt-10 text-center md:px-6 md:pb-10 md:pt-16">
+          <p className="eyebrow justify-center rise">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Free calculators
+          </p>
+          <h1 className="rise mt-2 font-headline text-[2rem] font-extrabold leading-tight tracking-tight md:text-5xl" style={{ '--rise-delay': '60ms' } as React.CSSProperties}>
+            Astrology &amp; <span className="text-gold">Numerology</span> Tools
+          </h1>
+          <p className="rise mx-auto mt-3 max-w-xl text-base text-muted-foreground md:text-lg" style={{ '--rise-delay': '120ms' } as React.CSSProperties}>
+            Instant, honest insights: what works in your favour and what to watch out for.
+          </p>
+        </div>
       </header>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {tools.map((tool) => {
-          const isSoon = tool.status === 'soon';
-          const cardContent = (
-             <Card
-              key={tool.title}
-              className={`flex flex-col h-full transition-all duration-300 ${
-                isSoon
-                  ? 'bg-muted/50 cursor-not-allowed'
-                  : 'hover:shadow-lg hover:-translate-y-1'
-              }`}
-            >
-              <CardHeader className="flex-row items-start gap-4 space-y-0">
-                <div className="p-3 bg-primary/10 rounded-full">
-                  <tool.icon className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <CardTitle>{tool.title}</CardTitle>
-                   {isSoon && (
-                    <div className="text-xs bg-primary/20 text-primary-foreground font-semibold inline-block px-2 py-0.5 rounded-full mt-1">
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-3">
+          {tools.map((tool) => {
+            const isSoon = tool.status === 'soon';
+            const card = (
+              <div
+                className={`m3-card flex h-full flex-col p-4 md:flex-row md:items-start md:gap-4 md:p-6 ${
+                  isSoon ? 'cursor-not-allowed opacity-60' : ''
+                }`}
+              >
+                <span className="icon-tile mb-3 h-11 w-11 shrink-0 md:mb-0 md:h-12 md:w-12">
+                  <tool.icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-[0.95rem] font-extrabold leading-snug md:text-lg">{tool.title}</h2>
+                  {isSoon && (
+                    <span className="mt-1 inline-block rounded-full bg-primary/20 px-2 py-0.5 text-xs font-semibold">
                       Coming Soon
-                    </div>
+                    </span>
                   )}
+                  <p className="mt-1 line-clamp-3 text-[0.8rem] leading-relaxed text-muted-foreground md:text-sm">
+                    {tool.description}
+                  </p>
                 </div>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <CardDescription>{tool.description}</CardDescription>
-              </CardContent>
-            </Card>
-          );
-           return isSoon ? (
-            <div key={tool.title}>{cardContent}</div>
-          ) : (
-            <Link href={tool.link} key={tool.title}>
-              {cardContent}
-            </Link>
-          );
-        })}
+              </div>
+            );
+            return isSoon ? (
+              <div key={tool.title}>{card}</div>
+            ) : (
+              <Link href={tool.link} key={tool.title} className="m3-card-link press block">
+                {card}
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

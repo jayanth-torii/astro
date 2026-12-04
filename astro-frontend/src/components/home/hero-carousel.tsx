@@ -93,7 +93,7 @@ const banners = [
     description: 'Read the glowing destiny lines of your palm.',
     imageUrl: '/banner_palm_wide.png',
     hint: 'galaxy stars',
-    link: '/tools/daily-horoscope',
+    link: '/tools/palm-reading',
     linkText: 'Try AI Palm Reading'
   }
 ];

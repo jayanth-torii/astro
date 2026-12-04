@@ -3,6 +3,8 @@
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { BottomNav, shouldShowBottomNav } from '@/components/layout/bottom-nav';
+import { cn } from '@/lib/utils';
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -13,12 +15,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     return <main className="h-screen">{children}</main>;
   }
 
-  // For all other pages, render the standard layout
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className={cn('relative flex min-h-screen flex-col', shouldShowBottomNav(pathname) && 'has-m-nav')}>
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <BottomNav />
     </div>
   );
 }
