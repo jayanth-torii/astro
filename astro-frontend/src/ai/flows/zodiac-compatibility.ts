@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const ZodiacCompatibilityInputSchema = z.object({
@@ -33,7 +34,9 @@ const prompt = ai.definePrompt({
   name: 'zodiacCompatibilityPrompt',
   input: { schema: ZodiacCompatibilityInputSchema },
   output: { schema: ZodiacCompatibilityOutputSchema },
-  prompt: `You are an expert astrologer specializing in synastry and relationship compatibility.
+  prompt: `${BALANCED_READING}
+
+You are an expert astrologer specializing in synastry and relationship compatibility.
 Analyze the compatibility between {{sign1}} and {{sign2}}.
 
 Provide a detailed analysis covering the following aspects:

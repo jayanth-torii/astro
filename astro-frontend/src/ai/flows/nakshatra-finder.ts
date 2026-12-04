@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const NakshatraInputSchema = z.object({
@@ -40,7 +41,9 @@ const prompt = ai.definePrompt({
   name: 'nakshatraFinderPrompt',
   input: { schema: NakshatraInputSchema },
   output: { schema: NakshatraOutputSchema },
-  prompt: `You are an expert Vedic astrologer. Your task is to determine the user's Nakshatra (birth star) and its Pada (quarter) based on their birth details.
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer. Your task is to determine the user's Nakshatra (birth star) and its Pada (quarter) based on their birth details.
 
 The Nakshatra is one of the 27 lunar mansions in Hindu astrology.
 

@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const PersonDetailsSchema = z.object({
@@ -54,7 +55,9 @@ const prompt = ai.definePrompt({
   name: 'kundliMatchingPrompt',
   input: { schema: KundliMatchingInputSchema },
   output: { schema: KundliMatchingOutputSchema },
-  prompt: `You are an expert Vedic astrologer specializing in horoscope matching (Kundli Milan) for marriage. Your task is to analyze the birth details of a boy and a girl and provide a detailed compatibility report.
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer specializing in horoscope matching (Kundli Milan) for marriage. Your task is to analyze the birth details of a boy and a girl and provide a detailed compatibility report.
 
 Boy's Details:
 - Name: {{{boy.name}}}

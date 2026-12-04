@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const zodiacSymbols: Record<string, string> = {
@@ -42,7 +43,7 @@ const MoonSignOutputSchema = z.object({
   moonSign: z.string().describe('The name of the Moon Sign (Rashi).'),
   lord: z.string().describe('The ruling planet of the Moon Sign.'),
   symbol: z.string().describe('The unicode symbol for the zodiac sign.'),
-  description: z.string().describe('A brief, encouraging description of the Moon Sign and its characteristics.'),
+  description: z.string().describe('A brief, balanced description of the Moon Sign: its strengths and its weaknesses.'),
 });
 export type MoonSignOutput = z.infer<typeof MoonSignOutputSchema>;
 
@@ -61,9 +62,11 @@ const prompt = ai.definePrompt({
   name: 'moonSignPrompt',
   input: { schema: MoonSignInputSchema },
   output: { schema: MoonSignOutputSchema },
-  prompt: `You are an expert Vedic astrologer. Your task is to determine the user's Moon Sign (Rashi) based on their birth details. The Moon Sign is the zodiac sign where the Moon was positioned at the time of birth.
+  prompt: `${BALANCED_READING}
 
-Based on the birth details provided, calculate the Moon Sign. Then, provide the name of the sign, its ruling planet (Lord), and a brief, encouraging description of the sign's characteristics. Finally, provide the unicode symbol for the sign.
+You are an expert Vedic astrologer. Your task is to determine the user's Moon Sign (Rashi) based on their birth details. The Moon Sign is the zodiac sign where the Moon was positioned at the time of birth.
+
+Based on the birth details provided, calculate the Moon Sign. Then, provide the name of the sign, its ruling planet (Lord), and a brief, balanced description of the sign's characteristics, covering both its strengths and its weaknesses. Finally, provide the unicode symbol for the sign.
 
 Birth Date: {{{birthDate}}}
 Birth Time: {{{birthTime}}}

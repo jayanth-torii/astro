@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const SadeSatiInputSchema = z.object({
@@ -50,7 +51,9 @@ const prompt = ai.definePrompt({
   name: 'sadeSatiCalculatorPrompt',
   input: { schema: SadeSatiInputSchema },
   output: { schema: SadeSatiOutputSchema },
-  prompt: `You are an expert Vedic astrologer. Your task is to calculate and analyze the user's Sade Sati periods based on their birth details.
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer. Your task is to calculate and analyze the user's Sade Sati periods based on their birth details.
 
 Sade Sati is the 7.5-year period when the planet Saturn (Shani) transits through the 12th, 1st, and 2nd houses from the user's natal Moon. Each transit lasts about 2.5 years.
 

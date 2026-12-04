@@ -3,6 +3,7 @@ import type { z } from 'genkit';
 import { ai } from '@/ai/genkit';
 import { visionModel } from '@/ai/genkit';
 import { parseJsonResponse } from '@/ai/parse-json';
+import { BALANCED_READING } from '@/ai/balance';
 
 /** Thrown when the provider keeps refusing to analyze the uploaded photo. */
 export const AI_DECLINED_PHOTO =
@@ -23,7 +24,10 @@ export async function generatePhotoReading<T>(options: {
   schema: z.ZodType<T>;
   attempts?: number;
 }): Promise<T> {
-  const { prompt, photoDataUri, schema, attempts = 3 } = options;
+  const { photoDataUri, schema, attempts = 3 } = options;
+  const prompt = `${options.prompt}
+
+${BALANCED_READING}`;
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= attempts; attempt++) {

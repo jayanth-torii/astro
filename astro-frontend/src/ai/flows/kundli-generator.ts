@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const KundliGeneratorInputSchema = z.object({
@@ -63,7 +64,9 @@ const prompt = ai.definePrompt({
   name: 'kundliGeneratorPrompt',
   input: { schema: KundliGeneratorInputSchema },
   output: { schema: KundliGeneratorOutputSchema },
-  prompt: `You are an expert Vedic astrologer with deep knowledge of Jyotish. Your task is to generate a detailed Kundli (birth chart) based on the user's birth details.
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer with deep knowledge of Jyotish. Your task is to generate a detailed Kundli (birth chart) based on the user's birth details.
 
 You must perform the necessary astrological calculations to determine all the required parameters accurately.
 

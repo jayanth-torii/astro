@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const MangalDoshaInputSchema = z.object({
@@ -40,7 +41,9 @@ const prompt = ai.definePrompt({
   name: 'mangalDoshaFinderPrompt',
   input: { schema: MangalDoshaInputSchema },
   output: { schema: MangalDoshaOutputSchema },
-  prompt: `You are an expert Vedic astrologer. Your task is to determine if the user has Mangal Dosha (also known as Kuja Dosha or Manglik Dosha) in their birth chart based on their birth details.
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer. Your task is to determine if the user has Mangal Dosha (also known as Kuja Dosha or Manglik Dosha) in their birth chart based on their birth details.
 
 Mangal Dosha occurs when Mars (Mangal) is placed in the 1st, 2nd, 4th, 7th, 8th, or 12th house from the Ascendant (Lagna). Some astrologers also consider these placements from the Moon and Venus. For this calculation, primarily consider the placement from the Ascendant.
 

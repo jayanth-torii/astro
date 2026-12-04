@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const KarakaFinderInputSchema = z.object({
@@ -41,7 +42,9 @@ const prompt = ai.definePrompt({
   name: 'karakaFinderPrompt',
   input: { schema: KarakaFinderInputSchema },
   output: { schema: KarakaFinderOutputSchema },
-  prompt: `You are an expert Vedic astrologer specializing in Jaimini astrology. Your task is to determine the user's Atmakaraka (soul planet) and Darakaraka (spouse signifier) from their birth details.
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer specializing in Jaimini astrology. Your task is to determine the user's Atmakaraka (soul planet) and Darakaraka (spouse signifier) from their birth details.
 
 - The Atmakaraka is the planet that has the highest degree of longitude in any sign in the birth chart.
 - The Darakaraka is the planet that has the lowest degree of longitude in any sign in the birth chart.

@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const IshtaDevataInputSchema = z.object({
@@ -26,7 +27,7 @@ export type IshtaDevataInput = z.infer<typeof IshtaDevataInputSchema>;
 const IshtaDevataOutputSchema = z.object({
   atmakaraka: z.string().describe('The Atmakaraka planet (soul planet).'),
   ishtaDevata: z.string().describe('The name of the Ishta Devata (personal deity).'),
-  description: z.string().describe('A brief, encouraging description of the deity and why connecting with them is beneficial for spiritual progress.'),
+  description: z.string().describe('A brief, honest description of the deity and why connecting with them is beneficial for spiritual progress.'),
 });
 export type IshtaDevataOutput = z.infer<typeof IshtaDevataOutputSchema>;
 
@@ -40,11 +41,13 @@ const prompt = ai.definePrompt({
   name: 'ishtaDevataPrompt',
   input: { schema: IshtaDevataInputSchema },
   output: { schema: IshtaDevataOutputSchema },
-  prompt: `You are an expert Vedic astrologer. Your task is to determine the user's Ishta Devata (personal deity) and Atmakaraka (soul planet) based on their birth details. 
+  prompt: `${BALANCED_READING}
+
+You are an expert Vedic astrologer. Your task is to determine the user's Ishta Devata (personal deity) and Atmakaraka (soul planet) based on their birth details. 
 
 The Ishta Devata is related to the 12th house from the Atmakaraka's position in the Navamsa (D9) chart. The Atmakaraka is the planet with the highest longitude in the birth chart.
 
-Based on the birth details provided, first determine the Atmakaraka planet. Then, determine the Ishta Devata. Finally, provide a brief, encouraging description of the deity and explain why connecting with them is beneficial for the user's spiritual progress.
+Based on the birth details provided, first determine the Atmakaraka planet. Then, determine the Ishta Devata. Finally, provide a brief, honest description of the deity and explain why connecting with them is beneficial for the user's spiritual progress.
 
 Birth Date: {{{birthDate}}}
 Birth Time: {{{birthTime}}}

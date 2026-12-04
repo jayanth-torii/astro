@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const GeneralHoroscopeInputSchema = z.object({
@@ -32,9 +33,11 @@ const prompt = ai.definePrompt({
   name: 'generalHoroscopePrompt',
   input: {schema: GeneralHoroscopeInputSchema},
   output: {schema: GeneralHoroscopeOutputSchema},
-  prompt: `You are a professional astrologer. Generate a {{type}} horoscope for the zodiac sign {{sign}} for the period: {{period}}.
+  prompt: `${BALANCED_READING}
 
-The horoscope should be insightful, positive, and about 3-4 sentences long.
+You are a professional astrologer. Generate a {{type}} horoscope for the zodiac sign {{sign}} for the period: {{period}}.
+
+The horoscope should be insightful, honest and about 4-5 sentences long: what is favourable in this period AND what to be careful about.
 If the period is 'Yearly', assume the user is asking about the current year. For example, if it's 2024, generate for 2024.
 If the period is 'Weekly', 'Monthly', provide for the current week/month.
 

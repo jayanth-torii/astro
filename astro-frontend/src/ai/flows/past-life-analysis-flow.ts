@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const PastLifeAnalysisInputSchema = z.object({
@@ -42,7 +43,9 @@ const prompt = ai.definePrompt({
   name: 'pastLifeAnalysisPrompt',
   input: { schema: PastLifeAnalysisInputSchema },
   output: { schema: PastLifeAnalysisOutputSchema },
-  prompt: `You are an expert karmic astrologer specializing in past life regression analysis. Based on the user's birth details, you will analyze their chart to determine the most significant past life influencing their current incarnation. Focus on the positions of Ketu (the South Node of the Moon) and Saturn, as well as the 12th house, to infer the story of their past janma (birth).
+  prompt: `${BALANCED_READING}
+
+You are an expert karmic astrologer specializing in past life regression analysis. Based on the user's birth details, you will analyze their chart to determine the most significant past life influencing their current incarnation. Focus on the positions of Ketu (the South Node of the Moon) and Saturn, as well as the 12th house, to infer the story of their past janma (birth).
 
 Birth Details:
 - Date: {{{birthDate}}}

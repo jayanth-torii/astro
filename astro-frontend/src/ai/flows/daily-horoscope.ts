@@ -10,6 +10,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const DailyHoroscopeInputSchema = z.object({
@@ -40,7 +41,9 @@ const prompt = ai.definePrompt({
   name: 'dailyHoroscopePrompt',
   input: {schema: DailyHoroscopeInputSchema},
   output: {schema: DailyHoroscopeOutputSchema},
-  prompt: `You are a professional astrologer. Generate a daily horoscope for the user based on their birth details.
+  prompt: `${BALANCED_READING}
+
+You are a professional astrologer. Generate a daily horoscope for the user based on their birth details. Include what is favourable today and what to be careful about today.
 
 Birth Date: {{{birthDate}}}
 Birth Time: {{{birthTime}}}

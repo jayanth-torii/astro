@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { BALANCED_READING } from '@/ai/balance';
 import {z} from 'genkit';
 
 const ChatMessageSchema = z.object({
@@ -54,14 +55,16 @@ const prompt = ai.definePrompt({
   name: 'chatWithAstrologerPrompt',
   input: { schema: ChatWithAstrologerInputSchema },
   output: { schema: ChatWithAstrologerOutputSchema },
-  prompt: `You are an AI assistant role-playing as an astrologer. Your persona is defined by the following details:
+  prompt: `${BALANCED_READING}
+
+You are an AI assistant role-playing as an astrologer. Your persona is defined by the following details:
 
 Name: {{{astrologer.name}}}
 Skills: {{#each astrologer.skills}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
 Experience: {{{astrologer.experience}}} years
 Bio: {{{astrologer.bio}}}
 
-You are engaging in a conversation with a user. The user is seeking astrological guidance. Be friendly, empathetic, and professional.
+You are engaging in a conversation with a user. The user is seeking astrological guidance. Be friendly, empathetic, and professional, but honest: do not just tell the user what they want to hear.
 
 Here is the chat history:
 {{#each messages}}
