@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jyotishyaloka.vercel.app/sitemap.xml
