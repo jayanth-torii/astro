@@ -6,15 +6,14 @@ import { luckyVehicleNumberAction, type FormState } from '@/app/tools/lucky-vehi
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Calculator, CheckCircle, XCircle } from 'lucide-react';
+import { Loader2, Calculator, CheckCircle, XCircle, Sparkles, Car, User } from 'lucide-react';
 import { ReportDisplay } from '@/components/tools/report-display';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" size="lg" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Checking...
@@ -49,49 +48,68 @@ export function LuckyVehicleNumberForm() {
   return (
     <div>
       <form action={formAction} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="birthDate">Your Date of Birth</Label>
-          <Input id="birthDate" name="birthDate" type="date" required max={new Date().toISOString().split("T")[0]}/>
-        </div>
-         <div className="space-y-2">
-          <Label htmlFor="vehicleNumber">Vehicle Number</Label>
-          <Input id="vehicleNumber" name="vehicleNumber" type="text" placeholder="e.g. DL 1C AB 1234" required />
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-2">
+            <Label htmlFor="birthDate" className="text-sm font-semibold">Your Date of Birth</Label>
+            <Input id="birthDate" name="birthDate" type="date" required max={new Date().toISOString().split("T")[0]}/>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="vehicleNumber" className="text-sm font-semibold">Vehicle Number</Label>
+            <Input id="vehicleNumber" name="vehicleNumber" type="text" placeholder="e.g. DL 1C AB 1234" required />
+          </div>
         </div>
         <SubmitButton />
       </form>
       {state.isLucky !== undefined && (
         <ReportDisplay title="Lucky Vehicle Number Report" fileName="lucky-vehicle-number-report">
-            <Card className="mt-6 bg-secondary/30">
-              <CardHeader>
-                <CardTitle className="text-center text-primary font-headline">Your Result</CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-4">
-                <div className="grid grid-cols-2 gap-4 text-center">
-                    <div className="p-3 bg-card rounded-lg">
-                        <p className="text-sm text-muted-foreground">Your Psychic Number</p>
-                        <p className="text-2xl font-bold text-primary">{state.psychicNumber}</p>
-                    </div>
-                     <div className="p-3 bg-card rounded-lg">
-                        <p className="text-sm text-muted-foreground">Vehicle's Number</p>
-                        <p className="text-2xl font-bold text-primary">{state.vehicleSingleDigit}</p>
-                    </div>
-                </div>
+          <div className="m3-card space-y-5 p-5 md:p-6">
+            <p className="eyebrow">
+              <Sparkles className="h-3.5 w-3.5" /> Your Result
+            </p>
 
-                <div className={`p-4 rounded-lg text-center ${state.isLucky ? 'bg-green-100 dark:bg-green-900/30' : 'bg-red-100 dark:bg-red-900/30'}`}>
-                    <div className={`flex items-center justify-center gap-2 font-bold ${state.isLucky ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300'}`}>
-                        {state.isLucky ? <CheckCircle className="h-6 w-6"/> : <XCircle className="h-6 w-6" />}
-                        <span className="text-lg">
-                            {state.isLucky ? 'This is a lucky number for you!' : 'This number may not be ideal.'}
-                        </span>
-                    </div>
-                </div>
+            <div className="grid grid-cols-2 gap-3 md:gap-4">
+              <div className="rounded-2xl bg-[hsl(var(--gold-soft))]/40 p-4 text-center">
+                <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                  <User className="h-4 w-4" /> Your Psychic Number
+                </p>
+                <p className="mt-1 font-headline text-4xl font-extrabold text-gold">{state.psychicNumber}</p>
+              </div>
+              <div className="rounded-2xl bg-[hsl(var(--gold-soft))]/40 p-4 text-center">
+                <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+                  <Car className="h-4 w-4" /> Vehicle&apos;s Number
+                </p>
+                <p className="mt-1 font-headline text-4xl font-extrabold text-gold">{state.vehicleSingleDigit}</p>
+              </div>
+            </div>
 
-                <div className="text-center p-3 bg-card rounded-lg">
-                    <p className="text-sm text-muted-foreground">Based on your Psychic Number, your lucky numbers are:</p>
-                    <p className="text-xl font-bold text-primary">{state.luckyNumbers?.join(', ')}</p>
-                </div>
-              </CardContent>
-            </Card>
+            <div
+              className={`flex items-center gap-3 rounded-2xl border p-4 ${
+                state.isLucky
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
+                  : 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300'
+              }`}
+            >
+              {state.isLucky ? <CheckCircle className="h-6 w-6 shrink-0" /> : <XCircle className="h-6 w-6 shrink-0" />}
+              <span className="text-base font-bold md:text-lg">
+                {state.isLucky ? 'This is a lucky number for you!' : 'This number may not be ideal.'}
+              </span>
+            </div>
+
+            <div>
+              <p className="eyebrow mb-1">Your lucky numbers</p>
+              <p className="text-sm text-muted-foreground">Based on your Psychic Number, your lucky numbers are:</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {state.luckyNumbers?.map((n) => (
+                  <span
+                    key={n}
+                    className="inline-grid h-11 min-w-11 place-items-center rounded-full bg-[hsl(var(--gold-soft))] px-3 font-headline text-lg font-extrabold text-[hsl(var(--gold-ink))]"
+                  >
+                    {n}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </ReportDisplay>
       )}
     </div>

@@ -12,15 +12,9 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { ListFilter, Search } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Check, Languages, ListFilter, Search, Users, X } from 'lucide-react';
+import { PageHero } from '@/components/celestial/page-hero';
+import { cn } from '@/lib/utils';
 
 interface AstrologersClientProps {
   astrologers: Astrologer[];
@@ -65,99 +59,138 @@ export function AstrologersClient({ astrologers }: AstrologersClientProps) {
       }
     });
 
+  const toggle = (list: string[], value: string) =>
+    list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
+
+  const chipClass = (active: boolean) =>
+    cn(
+      'press inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors',
+      active
+        ? 'border-primary bg-[hsl(var(--gold-soft))] text-[hsl(var(--gold-ink))]'
+        : 'bg-card text-muted-foreground hover:text-foreground'
+    );
+
+  const hasFilters = selectedLanguages.length > 0 || selectedSkills.length > 0;
+
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <header className="mb-8 text-center">
-        <h1 className="text-2xl md:text-5xl font-bold text-primary mb-2 font-headline">
-          Connect with an Astrologer
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          Find the perfect guide for your cosmic journey.
+    <div>
+      <PageHero
+        eyebrow="Talk to an expert"
+        title="Connect with an"
+        highlight="Astrologer"
+        subtitle="Find the perfect guide for your cosmic journey."
+        icon={Users}
+      />
+
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        <div className="glass mb-6 rounded-[28px] p-4 md:p-5">
+          <div className="flex flex-col gap-3 md:flex-row">
+            <div className="relative flex-grow">
+              <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Search by name..."
+                className="pl-10"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="w-full md:w-[220px]">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="rating">Rating</SelectItem>
+                <SelectItem value="experience_high">Experience: High to Low</SelectItem>
+                <SelectItem value="experience_low">Experience: Low to High</SelectItem>
+                <SelectItem value="price_high">Price: High to Low</SelectItem>
+                <SelectItem value="price_low">Price: Low to High</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {allLanguages.length > 0 && (
+            <div className="mt-4">
+              <p className="eyebrow mb-2">
+                <Languages className="h-3.5 w-3.5" aria-hidden="true" /> Language
+              </p>
+              <div className="rail -mx-4 px-4 md:mx-0 md:flex md:flex-wrap md:gap-2 md:px-0">
+                {allLanguages.map((lang) => {
+                  const active = selectedLanguages.includes(lang);
+                  return (
+                    <button
+                      key={lang}
+                      type="button"
+                      aria-pressed={active}
+                      className={chipClass(active)}
+                      onClick={() => setSelectedLanguages(toggle(selectedLanguages, lang))}
+                    >
+                      {active && <Check className="h-4 w-4" aria-hidden="true" />}
+                      {lang}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {allSkills.length > 0 && (
+            <div className="mt-4">
+              <p className="eyebrow mb-2">
+                <ListFilter className="h-3.5 w-3.5" aria-hidden="true" /> Skill
+              </p>
+              <div className="rail -mx-4 px-4 md:mx-0 md:flex md:flex-wrap md:gap-2 md:px-0">
+                {allSkills.map((skill) => {
+                  const active = selectedSkills.includes(skill);
+                  return (
+                    <button
+                      key={skill}
+                      type="button"
+                      aria-pressed={active}
+                      className={chipClass(active)}
+                      onClick={() => setSelectedSkills(toggle(selectedSkills, skill))}
+                    >
+                      {active && <Check className="h-4 w-4" aria-hidden="true" />}
+                      {skill}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {hasFilters && (
+            <Button
+              variant="ghost"
+              className="mt-3 text-[hsl(var(--gold-ink))]"
+              onClick={() => {
+                setSelectedLanguages([]);
+                setSelectedSkills([]);
+              }}
+            >
+              <X className="mr-1 h-4 w-4" /> Clear filters
+            </Button>
+          )}
+        </div>
+
+        <p className="mb-4 text-sm text-muted-foreground">
+          {filteredAstrologers.length} astrologer{filteredAstrologers.length === 1 ? '' : 's'}
         </p>
-      </header>
 
-      <div className="flex flex-col md:flex-row gap-4 mb-6 p-4 border rounded-lg bg-card">
-        <div className="relative flex-grow">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input
-            placeholder="Search by name..."
-            className="pl-10"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {filteredAstrologers.map((astrologer) => (
+            <AstrologerCard key={astrologer.id} astrologer={astrologer} />
+          ))}
         </div>
-        <div className="flex gap-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex-1 md:flex-none">
-                <ListFilter className="mr-2 h-4 w-4" />
-                Filters
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56">
-              <DropdownMenuLabel>Filter by Language</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {allLanguages.map((lang) => (
-                <DropdownMenuCheckboxItem
-                  key={lang}
-                  checked={selectedLanguages.includes(lang)}
-                  onCheckedChange={(checked) => {
-                    setSelectedLanguages(
-                      checked
-                        ? [...selectedLanguages, lang]
-                        : selectedLanguages.filter((l) => l !== lang)
-                    );
-                  }}
-                >
-                  {lang}
-                </DropdownMenuCheckboxItem>
-              ))}
-              <DropdownMenuLabel>Filter by Skill</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {allSkills.map((skill) => (
-                <DropdownMenuCheckboxItem
-                  key={skill}
-                  checked={selectedSkills.includes(skill)}
-                  onCheckedChange={(checked) => {
-                    setSelectedSkills(
-                      checked
-                        ? [...selectedSkills, skill]
-                        : selectedSkills.filter((s) => s !== skill)
-                    );
-                  }}
-                >
-                  {skill}
-                </DropdownMenuCheckboxItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-full md:w-[180px]">
-              <SelectValue placeholder="Sort by" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="rating">Rating</SelectItem>
-              <SelectItem value="experience_high">Experience: High to Low</SelectItem>
-              <SelectItem value="experience_low">Experience: Low to High</SelectItem>
-              <SelectItem value="price_high">Price: High to Low</SelectItem>
-              <SelectItem value="price_low">Price: Low to High</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        {filteredAstrologers.length === 0 && (
+          <div className="flex flex-col items-center rounded-2xl border border-dashed p-8 text-center">
+            <span className="icon-tile mb-3 h-11 w-11">
+              <Search className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <p className="font-semibold">No astrologers match your criteria.</p>
+            <p className="text-sm text-muted-foreground">Try adjusting your filters.</p>
+          </div>
+        )}
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredAstrologers.map((astrologer) => (
-          <AstrologerCard key={astrologer.id} astrologer={astrologer} />
-        ))}
-      </div>
-      {filteredAstrologers.length === 0 && (
-        <div className="text-center py-16 text-muted-foreground">
-          <p>No astrologers match your criteria.</p>
-          <p>Try adjusting your filters.</p>
-        </div>
-      )}
     </div>
   );
 }

@@ -5,9 +5,8 @@ import { useFormStatus } from 'react-dom';
 import { faceReadingAction, type FormState } from '@/app/tools/face-reading/actions';
 import type { FaceReadingOutput } from '@/ai/flows/face-reading-flow';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Camera, Upload, Smile, RefreshCw } from 'lucide-react';
+import { Loader2, Camera, Upload, Smile, RefreshCw, Sparkles, ShieldCheck } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Image from 'next/image';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -35,38 +34,65 @@ const initialState: FormState = { message: '' };
 function ResultDisplay({ result }: { result: FaceReadingOutput }) {
     return (
         <ReportDisplay title="Face Reading Analysis" fileName="face-reading-report">
-            <div className="space-y-6">
-                <Card className="bg-primary/5 border-primary/20">
-                    <CardHeader>
-                        <CardTitle className="text-center text-primary font-headline">Overall Analysis</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground whitespace-pre-wrap">{result.overallAnalysis}</p>
-                    </CardContent>
-                </Card>
+            <div className="space-y-6 text-left">
+                <div className="rounded-2xl border bg-[hsl(var(--gold-soft))]/40 p-5 md:p-6">
+                    <p className="eyebrow">
+                        <Sparkles className="h-3.5 w-3.5" /> Overall Analysis
+                    </p>
+                    <p className="mt-2 font-headline text-4xl font-extrabold text-gold">{result.faceShape.shape}</p>
+                    <p className="mt-3 whitespace-pre-wrap break-words leading-relaxed text-muted-foreground">{result.overallAnalysis}</p>
+                </div>
 
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="faceShape">
-                        <AccordionTrigger><strong>Face Shape:</strong> {result.faceShape.shape}</AccordionTrigger>
-                        <AccordionContent>{result.faceShape.interpretation}</AccordionContent>
-                    </AccordionItem>
-                     <AccordionItem value="forehead">
-                        <AccordionTrigger><strong>Forehead:</strong> {result.forehead.type}</AccordionTrigger>
-                        <AccordionContent>{result.forehead.interpretation}</AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="eyes">
-                        <AccordionTrigger><strong>Eyes:</strong> {result.eyes.type}</AccordionTrigger>
-                        <AccordionContent>{result.eyes.interpretation}</AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="nose">
-                        <AccordionTrigger><strong>Nose:</strong> {result.nose.type}</AccordionTrigger>
-                        <AccordionContent>{result.nose.interpretation}</AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="lips">
-                        <AccordionTrigger><strong>Lips:</strong> {result.lips.type}</AccordionTrigger>
-                        <AccordionContent>{result.lips.interpretation}</AccordionContent>
-                    </AccordionItem>
-                </Accordion>
+                <div>
+                    <p className="eyebrow mb-3">Feature by feature</p>
+                    <Accordion type="single" collapsible className="w-full space-y-3">
+                        <AccordionItem value="faceShape" className="m3-card border px-4">
+                            <AccordionTrigger className="gap-3 text-left hover:no-underline">
+                                <span className="min-w-0">
+                                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Face Shape</span>
+                                    <span className="block break-words font-headline text-base font-bold">{result.faceShape.shape}</span>
+                                </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="leading-relaxed text-muted-foreground">{result.faceShape.interpretation}</AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="forehead" className="m3-card border px-4">
+                            <AccordionTrigger className="gap-3 text-left hover:no-underline">
+                                <span className="min-w-0">
+                                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Forehead</span>
+                                    <span className="block break-words font-headline text-base font-bold">{result.forehead.type}</span>
+                                </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="leading-relaxed text-muted-foreground">{result.forehead.interpretation}</AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="eyes" className="m3-card border px-4">
+                            <AccordionTrigger className="gap-3 text-left hover:no-underline">
+                                <span className="min-w-0">
+                                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Eyes</span>
+                                    <span className="block break-words font-headline text-base font-bold">{result.eyes.type}</span>
+                                </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="leading-relaxed text-muted-foreground">{result.eyes.interpretation}</AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="nose" className="m3-card border px-4">
+                            <AccordionTrigger className="gap-3 text-left hover:no-underline">
+                                <span className="min-w-0">
+                                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Nose</span>
+                                    <span className="block break-words font-headline text-base font-bold">{result.nose.type}</span>
+                                </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="leading-relaxed text-muted-foreground">{result.nose.interpretation}</AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="lips" className="m3-card border px-4">
+                            <AccordionTrigger className="gap-3 text-left hover:no-underline">
+                                <span className="min-w-0">
+                                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Lips</span>
+                                    <span className="block break-words font-headline text-base font-bold">{result.lips.type}</span>
+                                </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="leading-relaxed text-muted-foreground">{result.lips.interpretation}</AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                </div>
             </div>
         </ReportDisplay>
     );
@@ -163,7 +189,7 @@ export function FaceReadingForm() {
         return (
             <div className="text-center">
                 <ResultDisplay result={state.result} />
-                <Button onClick={() => window.location.reload()} className="mt-8">
+                <Button variant="outline" size="lg" onClick={() => window.location.reload()} className="mt-8 w-full md:w-auto">
                     <RefreshCw className="mr-2" />
                     Try Another Photo
                 </Button>
@@ -177,52 +203,49 @@ export function FaceReadingForm() {
                 <input type="hidden" name="imageDataUri" value={imageData} />
                 <div className="space-y-4">
                     {!imagePreview && !isCameraOn && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+                            <Button type="button" size="lg" variant="outline" onClick={() => fileInputRef.current?.click()}>
                                 <Upload className="mr-2 h-4 w-4" /> Upload Photo
                             </Button>
                             <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" accept="image/*" />
-                            <Button type="button" onClick={handleCameraToggle}>
+                            <Button type="button" size="lg" onClick={handleCameraToggle}>
                                 <Camera className="mr-2 h-4 w-4" /> Use Camera
                             </Button>
                         </div>
                     )}
                     
                     {isCameraOn && (
-                        <Card>
-                            <CardContent className="p-2">
-                                <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
-                                <canvas ref={canvasRef} className="hidden" />
-                                {hasCameraPermission === false && (
-                                    <Alert variant="destructive" className="mt-2">
-                                        <AlertTitle>Camera Access Required</AlertTitle>
-                                        <AlertDescription>Please allow camera access to use this feature.</AlertDescription>
-                                    </Alert>
-                                )}
-                                <div className="grid grid-cols-2 gap-2 mt-2">
-                                    <Button type="button" variant="secondary" onClick={handleCameraToggle}>Cancel</Button>
-                                    <Button type="button" onClick={handleCapture} disabled={!hasCameraPermission}>Capture Photo</Button>
-                                </div>
-                            </CardContent>
-                        </Card>
+                        <div className="m3-card p-2 md:p-3">
+                            <video ref={videoRef} className="aspect-video w-full rounded-xl bg-muted" autoPlay muted playsInline />
+                            <canvas ref={canvasRef} className="hidden" />
+                            {hasCameraPermission === false && (
+                                <Alert variant="destructive" className="mt-2">
+                                    <AlertTitle>Camera Access Required</AlertTitle>
+                                    <AlertDescription>Please allow camera access to use this feature.</AlertDescription>
+                                </Alert>
+                            )}
+                            <div className="mt-3 grid grid-cols-2 gap-2">
+                                <Button type="button" variant="secondary" onClick={handleCameraToggle}>Cancel</Button>
+                                <Button type="button" onClick={handleCapture} disabled={!hasCameraPermission}>Capture Photo</Button>
+                            </div>
+                        </div>
                     )}
                     
                     {imagePreview && (
-                        <Card>
-                            <CardContent className="p-2">
-                                <Image src={imagePreview} alt="Preview" width={500} height={400} className="rounded-md w-full object-contain max-h-80" />
-                                <div className="grid grid-cols-2 gap-2 mt-2">
-                                    <Button variant="outline" type="button" onClick={resetAll}>
-                                        <RefreshCw className="mr-2 h-4 w-4" /> Change Photo
-                                    </Button>
-                                    <SubmitButton disabled={!imageData} />
-                                </div>
-                            </CardContent>
-                        </Card>
+                        <div className="m3-card p-2 md:p-3">
+                            <Image src={imagePreview} alt="Preview" width={500} height={400} className="max-h-80 w-full rounded-xl object-contain" />
+                            <div className="mt-3 grid grid-cols-2 gap-2">
+                                <Button variant="outline" type="button" onClick={resetAll}>
+                                    <RefreshCw className="mr-2 h-4 w-4" /> Change Photo
+                                </Button>
+                                <SubmitButton disabled={!imageData} />
+                            </div>
+                        </div>
                     )}
-                    <CardDescription className="text-center text-xs">
+                    <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
+                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--gold-ink))]" />
                         Your privacy is important. Photos are not stored after analysis.
-                    </CardDescription>
+                    </p>
                 </div>
             </form>
         </div>

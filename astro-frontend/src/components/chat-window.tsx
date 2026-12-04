@@ -77,43 +77,54 @@ export function ChatWindow({ astrologer }: ChatWindowProps) {
   };
 
   return (
-    <div className="flex flex-col h-full bg-card">
-       <RechargeModal 
+    <div className="flex h-full max-h-[100dvh] flex-col bg-background">
+      <RechargeModal
         isOpen={showRechargeModal}
         onClose={() => setShowRechargeModal(false)}
         astrologer={astrologer}
       />
-      <header className="flex items-center p-2 sm:p-4 border-b bg-header text-header-foreground">
-            <Button variant="ghost" size="icon" className="mr-2" onClick={() => router.back()}>
+      <header className="night relative isolate z-10 flex shrink-0 items-center gap-1 overflow-hidden px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-md sm:gap-2 sm:px-4">
+        <div className="aurora aurora-night" />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-11 w-11 shrink-0 rounded-full text-inherit hover:bg-white/10 hover:text-inherit"
+          onClick={() => router.back()}
+          aria-label="Back"
+        >
           <ArrowLeft />
         </Button>
-        <Avatar className="h-10 w-10 sm:h-12 sm:w-12 mr-2 sm:mr-4 shrink-0">
-          <AvatarImage src={astrologer.avatar} alt={astrologer.name} />
-          <AvatarFallback>{astrologer.name.charAt(0)}</AvatarFallback>
-        </Avatar>
-        <div className="flex-grow min-w-0">
-          <h2 className="font-bold text-base sm:text-lg font-headline truncate">{astrologer.name}</h2>
-          <div className="text-xs sm:text-sm text-primary">Online</div>
+        <div className="relative shrink-0">
+          <Avatar className="h-10 w-10 ring-2 ring-primary sm:h-11 sm:w-11">
+            <AvatarImage src={astrologer.avatar} alt={astrologer.name} />
+            <AvatarFallback>{astrologer.name.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[hsl(var(--night))] bg-emerald-500" aria-hidden="true" />
         </div>
-        <div className="text-center px-2 shrink-0">
-          <div className="text-xs text-muted-foreground">₹{astrologer.price}/min</div>
+        <div className="ml-2 min-w-0 flex-grow">
+          <h2 className="truncate font-headline text-base font-bold leading-tight sm:text-lg">{astrologer.name}</h2>
+          <div className="flex items-center gap-2 text-xs">
+            <span className="font-semibold text-emerald-400">Online</span>
+            <span className="opacity-50" aria-hidden="true">•</span>
+            <span className="text-gold font-semibold">₹{astrologer.price}/min</span>
+          </div>
         </div>
-        <div className="ml-2 sm:ml-4 flex gap-1 sm:gap-2 shrink-0">
-            <a href="tel:8897631939">
-              <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
-                <Phone className="h-4 w-4" />
-              </Button>
-            </a>
-            <a href="tel:8897631939">
-              <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
-                <Video className="h-4 w-4" />
-              </Button>
-            </a>
+        <div className="flex shrink-0 gap-1">
+          <a href="tel:8897631939">
+            <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-inherit hover:bg-white/10 hover:text-inherit" aria-label="Call">
+              <Phone className="h-5 w-5" />
+            </Button>
+          </a>
+          <a href="tel:8897631939">
+            <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-inherit hover:bg-white/10 hover:text-inherit" aria-label="Video call">
+              <Video className="h-5 w-5" />
+            </Button>
+          </a>
         </div>
       </header>
 
-      <ScrollArea className="flex-grow p-4 relative chat-scroll-area" ref={scrollAreaRef}>
-        <div className="space-y-4">
+      <ScrollArea className="chat-scroll-area relative min-h-0 flex-grow bg-muted/30 px-3 py-4 sm:px-4" ref={scrollAreaRef}>
+        <div className="mx-auto max-w-3xl space-y-3">
           {messages.map((message) => (
             <div
               key={message.id}
@@ -123,31 +134,31 @@ export function ChatWindow({ astrologer }: ChatWindowProps) {
               )}
             >
               {message.sender === 'astrologer' && (
-                <Avatar className="h-8 w-8">
+                <Avatar className="h-8 w-8 shrink-0">
                   <AvatarImage src={astrologer.avatar} alt={astrologer.name} />
                   <AvatarFallback>{astrologer.name.charAt(0)}</AvatarFallback>
                 </Avatar>
               )}
               <div
                 className={cn(
-                  'max-w-[85%] md:max-w-md rounded-lg px-3 py-2 sm:px-4',
+                  'max-w-[82%] rounded-2xl px-3.5 py-2.5 shadow-sm md:max-w-md',
                   message.sender === 'user'
-                    ? 'bg-primary/20 text-card-foreground'
-                    : 'bg-card border'
+                    ? 'rounded-br-md bg-[hsl(var(--gold-soft))] text-foreground'
+                    : 'rounded-bl-md border bg-card text-card-foreground'
                 )}
               >
-                <p className="text-sm break-words">{message.text}</p>
-                <p className="text-xs opacity-70 mt-1 text-right">{message.timestamp}</p>
+                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.text}</p>
+                <p className="mt-1 text-right text-xs text-muted-foreground">{message.timestamp}</p>
               </div>
             </div>
           ))}
           {isThinking && (
             <div className="flex items-end gap-2 justify-start chat-message-in">
-              <Avatar className="h-8 w-8">
+              <Avatar className="h-8 w-8 shrink-0">
                 <AvatarImage src={astrologer.avatar} alt={astrologer.name} />
                 <AvatarFallback>{astrologer.name.charAt(0)}</AvatarFallback>
               </Avatar>
-              <div className="bg-card border rounded-lg px-4 py-2 flex items-center">
+              <div className="flex items-center rounded-2xl rounded-bl-md border bg-card px-4 py-3 shadow-sm">
                   <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
               </div>
             </div>
@@ -155,17 +166,18 @@ export function ChatWindow({ astrologer }: ChatWindowProps) {
         </div>
       </ScrollArea>
 
-      <footer className="p-2 sm:p-4 border-t bg-background">
-        <form onSubmit={handleSendMessage} className="flex gap-2">
+      <footer className="shrink-0 border-t bg-card px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4">
+        <form onSubmit={handleSendMessage} className="mx-auto flex max-w-3xl items-center gap-2">
           <Input
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Type your message..."
             autoComplete="off"
             disabled={isThinking}
+            className="h-11 rounded-full bg-background px-4"
           />
-          <Button type="submit" disabled={isThinking}>
-            {isThinking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+          <Button type="submit" size="icon" disabled={isThinking} className="h-11 w-11 shrink-0 rounded-full">
+            {isThinking ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
             <span className="sr-only">Send</span>
           </Button>
         </form>

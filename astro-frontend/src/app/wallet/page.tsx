@@ -5,16 +5,11 @@ import { Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import {
   ArrowLeft,
   CheckCircle2,
   ChevronRight,
   ShieldCheck,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -81,7 +76,7 @@ function WalletContent() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: orderData.order.amount,
         currency: orderData.order.currency,
-        name: 'AstroSights',
+        name: 'Jyothishya Loka',
         description: 'Wallet Recharge',
         order_id: orderData.order.id,
         handler: async function (response: any) {
@@ -118,191 +113,196 @@ function WalletContent() {
   };
 
   return (
-    <div className="bg-background lg:bg-muted/30 min-h-[calc(100vh-4rem)]">
-      <div className="container mx-auto max-w-5xl lg:py-8">
-        <div className="lg:hidden">
-          <div className="flex items-center gap-4 p-4 bg-background border-b sticky top-0 z-10">
+    <div className="min-h-[calc(100vh-4rem)] bg-background">
+      <div className="container mx-auto max-w-5xl px-4 pb-6 pt-4 md:px-6 md:pb-20 md:pt-8">
+        {/* Recharge hero */}
+        <section className="night relative isolate overflow-hidden rounded-[28px] p-5 md:p-10">
+          <div className="aurora aurora-night" />
+          <div className="stars" />
+          <div className="flex items-center gap-2">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => router.back()}
-              className="h-8 w-8"
+              className="-ml-2 h-11 w-11 shrink-0 text-white hover:bg-white/10 hover:text-white"
+              aria-label="Back"
             >
               <ArrowLeft />
             </Button>
-            <h1 className="text-lg font-bold">Payment Information</h1>
+            <p className="eyebrow !text-primary">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Wallet recharge
+            </p>
           </div>
-        </div>
+          <div className="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="min-w-0">
+              <h1 className="font-headline text-[1.85rem] font-extrabold leading-tight tracking-tight md:text-4xl">
+                Payment Information
+              </h1>
+              <p className="mt-1 text-base text-white/70">Recharge your wallet securely.</p>
+            </div>
+            <div className="md:text-right">
+              <p className="text-sm font-medium uppercase tracking-wider text-white/60">Payable Amount</p>
+              <p className="break-all font-headline text-4xl font-extrabold leading-tight text-gold md:text-5xl">
+                ₹{payableAmount.toFixed(2)}
+              </p>
+            </div>
+          </div>
+        </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8 p-4 lg:p-0">
-          <div className="lg:col-span-2">
-            <Card className="shadow-none lg:shadow-md border-0 lg:border lg:rounded-xl">
-              <CardHeader className="hidden lg:block">
-                <CardTitle>Payment Information</CardTitle>
-              </CardHeader>
-              <CardContent className="p-0 lg:p-6 space-y-6">
-                <div className="p-4 lg:p-6 border-b lg:border lg:rounded-xl">
-                  <h3 className="font-semibold mb-4">Pay with UPI apps</h3>
-                  <div className="flex justify-around items-center">
-                    {[
-                       {
-                        name: 'PhonePe',
-                        logo: '/G2.png',
-                        hint: 'PhonePe logo',
-                      },
-                      {
-                        name: 'GPay',
-                        logo: '/g.jfif',
-                        hint: 'GPay logo',
-                      },
-                      {
-                        name: 'Paytm',
-                        logo: '/g3.jfif',
-                        hint: 'Paytm logo',
-                      },
-                    ].map((item) => (
-                      <div
-                        key={item.name}
-                        className="flex flex-col items-center gap-2 text-center"
-                      >
-                        <button className="p-1 border-2 border-primary rounded-xl transition-all hover:scale-105">
-                          <Image
-                            src={item.logo}
-                            alt={item.name}
-                            width={56}
-                            height={56}
-                            className="rounded-lg"
-                            data-ai-hint={item.hint}
-                          />
-                        </button>
-                        <span className="text-xs font-medium">
-                          {item.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <button className="w-full flex justify-between items-center mt-4 text-sm p-3 hover:bg-muted rounded-lg">
-                    <span>Pay with other UPI apps</span>
-                    <ChevronRight className="w-4 h-4" />
+        <div className="mt-5 grid grid-cols-1 gap-5 md:mt-8 lg:grid-cols-3 lg:gap-8">
+          <div className="space-y-5 lg:col-span-2">
+            <section className="m3-card p-4 md:p-6">
+              <h2 className="font-headline text-lg font-bold">Pay with UPI apps</h2>
+              <div className="mt-4 grid grid-cols-3 gap-3">
+                {[
+                   {
+                    name: 'PhonePe',
+                    logo: '/G2.png',
+                    hint: 'PhonePe logo',
+                  },
+                  {
+                    name: 'GPay',
+                    logo: '/g.jfif',
+                    hint: 'GPay logo',
+                  },
+                  {
+                    name: 'Paytm',
+                    logo: '/g3.jfif',
+                    hint: 'Paytm logo',
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.name}
+                    className="state-layer press flex min-h-11 flex-col items-center gap-2 rounded-2xl border p-3 text-center transition-colors hover:border-primary"
+                  >
+                    <Image
+                      src={item.logo}
+                      alt={item.name}
+                      width={56}
+                      height={56}
+                      className="h-12 w-12 rounded-xl object-contain md:h-14 md:w-14"
+                      data-ai-hint={item.hint}
+                    />
+                    <span className="text-sm font-semibold">
+                      {item.name}
+                    </span>
                   </button>
-                </div>
+                ))}
+              </div>
+              <button className="state-layer mt-3 flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-sm font-medium">
+                <span>Pay with other UPI apps</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </section>
 
-                <Card className="shadow-none border-0 lg:border lg:rounded-xl">
-                  <CardHeader className="p-4 lg:p-6">
-                    <CardTitle className="text-base font-semibold">
-                      Other Payment Methods
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-0 lg:p-6 lg:pt-0">
-                    <RadioGroup defaultValue="upi" className="space-y-3">
-                      <Label
-                        htmlFor="upi"
-                        className="flex items-center justify-between p-4 border rounded-lg has-[:checked]:bg-primary/10 has-[:checked]:border-primary transition-all cursor-pointer"
-                      >
-                        <div className="flex items-center gap-3">
-                          <Image
-                            src="https://placehold.co/40x40/EFEFEF/777777/png?text=UPI"
-                            width={24}
-                            height={24}
-                            alt="UPI"
-                            data-ai-hint="UPI logo"
-                          />
-                          <span className="font-medium">UPI</span>
-                        </div>
-                        <RadioGroupItem value="upi" id="upi" />
-                      </Label>
-                      <Label
-                        htmlFor="card"
-                        className="flex items-center justify-between p-4 border rounded-lg has-[:checked]:bg-primary/10 has-[:checked]:border-primary transition-all cursor-pointer"
-                      >
-                        <div className="flex items-center gap-3">
-                          <Image
-                            src="https://placehold.co/40x40/EFEFEF/777777/png?text=Card"
-                            width={24}
-                            height={24}
-                            alt="Card"
-                            data-ai-hint="credit card"
-                          />
-                          <span className="font-medium">Credit/Debit Card</span>
-                        </div>
-                        <RadioGroupItem value="card" id="card" />
-                      </Label>
-                    </RadioGroup>
-                  </CardContent>
-                </Card>
-              </CardContent>
-            </Card>
+            <section className="m3-card p-4 md:p-6">
+              <h2 className="font-headline text-lg font-bold">Other Payment Methods</h2>
+              <RadioGroup defaultValue="upi" className="mt-4 space-y-3">
+                <Label
+                  htmlFor="upi"
+                  className="flex min-h-14 cursor-pointer items-center justify-between rounded-2xl border p-4 transition-all has-[:checked]:border-primary has-[:checked]:bg-[hsl(var(--gold-soft))]/60"
+                >
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src="https://placehold.co/40x40/EFEFEF/777777/png?text=UPI"
+                      width={24}
+                      height={24}
+                      alt="UPI"
+                      data-ai-hint="UPI logo"
+                    />
+                    <span className="text-base font-semibold">UPI</span>
+                  </div>
+                  <RadioGroupItem value="upi" id="upi" />
+                </Label>
+                <Label
+                  htmlFor="card"
+                  className="flex min-h-14 cursor-pointer items-center justify-between rounded-2xl border p-4 transition-all has-[:checked]:border-primary has-[:checked]:bg-[hsl(var(--gold-soft))]/60"
+                >
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src="https://placehold.co/40x40/EFEFEF/777777/png?text=Card"
+                      width={24}
+                      height={24}
+                      alt="Card"
+                      data-ai-hint="credit card"
+                    />
+                    <span className="text-base font-semibold">Credit/Debit Card</span>
+                  </div>
+                  <RadioGroupItem value="card" id="card" />
+                </Label>
+              </RadioGroup>
+            </section>
           </div>
 
-          <div className="lg:col-span-1 space-y-6">
-            <Card className="shadow-none lg:shadow-md border-0 lg:border lg:rounded-xl">
-              <CardHeader>
-                <CardTitle className="text-lg">Recharge Details</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="amount">Recharge Amount</Label>
-                  <Input
-                    id="amount"
-                    type="number"
-                    value={amount || ''}
-                    onChange={handleAmountChange}
-                    placeholder="Enter amount"
-                    className="text-base"
-                  />
+          <div className="space-y-5 lg:col-span-1">
+            <section className="m3-card space-y-4 p-4 md:p-6">
+              <h2 className="font-headline text-lg font-bold">Recharge Details</h2>
+              <div className="space-y-2">
+                <Label htmlFor="amount" className="text-sm font-semibold">Recharge Amount</Label>
+                <Input
+                  id="amount"
+                  type="number"
+                  value={amount || ''}
+                  onChange={handleAmountChange}
+                  placeholder="Enter amount"
+                  className="text-base"
+                />
+              </div>
+              <div className="space-y-1.5 pt-1">
+                <div className="flex justify-between text-sm">
+                  <span>Amount</span>
+                  <span className="font-medium">₹{amount.toFixed(2)}</span>
                 </div>
-                <div className="space-y-1 pt-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Amount</span>
-                    <span>₹{amount.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>GST (18%)</span>
-                    <span>₹{gst.toFixed(2)}</span>
-                  </div>
+                <div className="flex justify-between text-sm text-muted-foreground">
+                  <span>GST (18%)</span>
+                  <span>₹{gst.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-lg pt-4 border-t">
-                  <span>Payable Amount</span>
-                  <span>₹{payableAmount.toFixed(2)}</span>
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+              <div className="flex items-baseline justify-between gap-3 border-t pt-4">
+                <span className="font-semibold">Payable Amount</span>
+                <span className="font-headline text-xl font-extrabold text-[hsl(var(--gold-ink))]">₹{payableAmount.toFixed(2)}</span>
+              </div>
+            </section>
 
             {isOfferVisible && (
-              <div className="p-3 border-2 border-dashed border-green-500 bg-green-500/10 rounded-lg text-sm">
-                <div className="flex justify-between items-center font-semibold text-green-700">
-                  <span>100% extra on recharge of ₹{amount}</span>
-                  <button onClick={() => setIsOfferVisible(false)} className="text-muted-foreground hover:text-foreground p-1 rounded-full hover:bg-black/10">
-                    <X className="w-4 h-4"/>
+              <div className="rounded-2xl border border-dashed border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+                <div className="flex items-start justify-between gap-2 font-semibold">
+                  <span className="pt-2.5">100% extra on recharge of ₹{amount}</span>
+                  <button
+                    onClick={() => setIsOfferVisible(false)}
+                    className="state-layer -mr-2 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:text-foreground"
+                    aria-label="Dismiss offer"
+                  >
+                    <X className="h-4 w-4"/>
                   </button>
                 </div>
-                <div className="flex items-center gap-2 mt-2 text-green-600">
-                  <CheckCircle2 className="w-5 h-5" />
+                <div className="mt-1 flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 shrink-0" />
                   <p>
-                    ₹{amount} Cashback in Astrotalk wallet with this recharge
+                    ₹{amount} Cashback in your Jyothishya Loka wallet with this recharge
                   </p>
                 </div>
               </div>
             )}
-            
+
             <div className="hidden lg:block">
-              <Button onClick={handlePayment} disabled={loading} className="w-full h-12 text-lg font-bold">
+              <Button size="lg" onClick={handlePayment} disabled={loading} className="w-full font-bold">
                   {loading ? 'PROCESSING...' : 'PROCEED TO PAY'}
               </Button>
             </div>
 
-            <div className="text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-green-600" />
+            <div className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
+              <ShieldCheck className="h-4 w-4 text-emerald-700" />
               <span>Secured by Trusted Indian Banks</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="sticky bottom-0 left-0 right-0 lg:hidden p-4 bg-background border-t">
-            <Button onClick={handlePayment} disabled={loading} className="w-full h-12 text-base font-bold">
-              {loading ? 'PROCESSING...' : `PROCEED TO PAY - ₹${payableAmount.toFixed(2)}`}
-            </Button>
-        </div>
+      <div className="glass sticky bottom-[calc(var(--m-nav-h)+env(safe-area-inset-bottom))] left-0 right-0 z-20 border-t p-4 md:bottom-0 lg:hidden">
+          <Button size="lg" onClick={handlePayment} disabled={loading} className="w-full font-bold">
+            {loading ? 'PROCESSING...' : `PROCEED TO PAY - ₹${payableAmount.toFixed(2)}`}
+          </Button>
       </div>
     </div>
   );
@@ -310,7 +310,7 @@ function WalletContent() {
 
 export default function WalletPage() {
   return (
-    <Suspense fallback={<div className="flex h-screen items-center justify-center">Loading...</div>}>
+    <Suspense fallback={<div className="flex h-screen items-center justify-center text-muted-foreground">Loading...</div>}>
       <WalletContent />
     </Suspense>
   );

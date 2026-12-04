@@ -1,27 +1,21 @@
 import { KundliMatchingForm } from '@/components/tools/kundli-matching-form';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { HeartHandshake } from 'lucide-react';
+import { PageHero } from '@/components/celestial/page-hero';
 
 export default function KundliMatchingPage() {
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6 flex justify-center">
-      <div className="w-full max-w-4xl">
-         <div className="flex justify-center mb-6">
-            <div className="p-4 bg-primary/10 rounded-full">
-                <HeartHandshake className="w-12 h-12 text-primary" />
-            </div>
+    <div>
+      <PageHero
+        eyebrow="Matchmaking"
+        title="Kundli"
+        highlight="Matching"
+        subtitle="Check marriage compatibility based on Vedic Astrology's Ashtakoota Milan."
+        icon={HeartHandshake}
+      />
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        <div className="m3-card mx-auto w-full max-w-4xl p-4 md:p-8">
+          <KundliMatchingForm />
         </div>
-        <Card className="shadow-lg">
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-headline">Kundli Matching (Matchmaking)</CardTitle>
-            <CardDescription>
-              Check marriage compatibility based on Vedic Astrology's Ashtakoota Milan.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <KundliMatchingForm />
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

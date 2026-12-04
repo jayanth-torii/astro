@@ -5,8 +5,8 @@ import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, CreditCard, ShieldCheck } from 'lucide-react';
+import { PageHero } from '@/components/celestial/page-hero';
+import { CreditCard, ShieldCheck, ShoppingCart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -34,14 +34,22 @@ export default function CheckoutPage() {
 
   if (itemCount === 0 && paymentState !== 'success') {
     return (
-      <div className="container mx-auto py-12 px-4 text-center">
-        <h1 className="text-3xl font-bold mb-4">Your Cart is Empty</h1>
-        <p className="text-muted-foreground mb-6">
-          Add items to your cart to proceed to checkout.
-        </p>
-        <Link href="/astro-shop">
-          <Button>Start Shopping</Button>
-        </Link>
+      <div className="bg-background">
+        <PageHero eyebrow="Astro Shop" title="Checkout" back="/cart" />
+        <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+          <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-dashed p-8 text-center">
+            <span className="icon-tile mb-4 h-14 w-14">
+              <ShoppingCart className="h-7 w-7" aria-hidden="true" />
+            </span>
+            <h2 className="font-headline text-2xl font-extrabold">Your Cart is Empty</h2>
+            <p className="mt-2 text-muted-foreground">
+              Add items to your cart to proceed to checkout.
+            </p>
+            <Link href="/astro-shop" className="mt-6 inline-block">
+              <Button>Start Shopping</Button>
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -90,8 +98,8 @@ export default function CheckoutPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: orderData.order.amount,
         currency: orderData.order.currency,
-        name: 'AstroSights Shop',
-        description: 'Purchase from AstroSights',
+        name: 'Jyothishya Loka Shop',
+        description: 'Purchase from Jyothishya Loka',
         order_id: orderData.order.id,
         handler: async function (response: any) {
           console.log('[handlePayment] Razorpay handler called with response:', response);
@@ -139,114 +147,114 @@ export default function CheckoutPage() {
     return <PaymentStatus status={paymentState} onSuccess={handlePaymentSuccess} />;
   }
 
-  return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <div className="flex items-center mb-6">
-        <Link href="/cart">
-          <Button variant="ghost" size="icon" className="mr-2">
-            <ArrowLeft />
-          </Button>
-        </Link>
-        <h1 className="text-3xl font-bold font-headline">Checkout</h1>
-      </div>
+  const stepBadge = (n: number) => (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--night))] text-sm font-extrabold text-primary">
+      {n}
+    </span>
+  );
 
-      <div className="grid md:grid-cols-3 gap-8">
-        <div className="md:col-span-2">
-          {/* Shipping Address */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle>Shipping Address</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  return (
+    <div className="bg-background">
+      <PageHero eyebrow="Astro Shop" title="Secure" highlight="Checkout" back="/cart" align="left" />
+
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
+          <div className="min-w-0 space-y-6">
+            {/* Shipping Address */}
+            <section className="m3-card p-5 md:p-6">
+              <div className="mb-5 flex items-center gap-3">
+                {stepBadge(1)}
+                <h2 className="font-headline text-xl font-extrabold">Shipping Address</h2>
+              </div>
+              <form className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
+                  <Label htmlFor="name" className="text-sm font-semibold">Full Name</Label>
                   <Input id="name" placeholder="Enter your full name" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="address">Address</Label>
+                  <Label htmlFor="address" className="text-sm font-semibold">Address</Label>
                   <Input id="address" placeholder="123 Cosmic Lane" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="city">City</Label>
+                  <Label htmlFor="city" className="text-sm font-semibold">City</Label>
                   <Input id="city" placeholder="Starlight City" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="pincode">Pin Code</Label>
+                  <Label htmlFor="pincode" className="text-sm font-semibold">Pin Code</Label>
                   <Input id="pincode" placeholder="110001" />
                 </div>
               </form>
-            </CardContent>
-          </Card>
+            </section>
 
-          {/* Payment Method */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Payment Method</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <div className="p-4 border rounded-lg flex items-center justify-between bg-secondary/30">
-                    <div className="flex items-center gap-3">
-                         <CreditCard className="h-6 w-6 text-primary"/>
-                         <span className="font-semibold">Credit/Debit Card</span>
-                    </div>
-                    <span className="text-sm text-muted-foreground">Dummy Payment</span>
+            {/* Payment Method */}
+            <section className="m3-card p-5 md:p-6">
+              <div className="mb-5 flex items-center gap-3">
+                {stepBadge(2)}
+                <h2 className="font-headline text-xl font-extrabold">Payment Method</h2>
+              </div>
+              <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-primary/60 bg-[hsl(var(--gold-soft))]/40 p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="icon-tile h-10 w-10 shrink-0">
+                    <CreditCard className="h-5 w-5" />
+                  </span>
+                  <span className="font-semibold">Credit/Debit Card</span>
                 </div>
-                <div className="mt-4 text-sm text-muted-foreground flex items-center gap-2">
-                    <ShieldCheck className="h-5 w-5 text-green-600"/>
-                    <span>Your payment information is safe with our secure gateway.</span>
-                </div>
-            </CardContent>
-          </Card>
-        </div>
+                <span className="shrink-0 text-sm text-muted-foreground">Dummy Payment</span>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
+                <span>Your payment information is safe with our secure gateway.</span>
+              </div>
+            </section>
+          </div>
 
-        {/* Order Summary */}
-        <div>
-          <Card>
-            <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
-            </CardHeader>
-            <CardContent>
+          {/* Order Summary */}
+          <div className="min-w-0">
+            <section className="m3-card p-5 md:p-6 lg:sticky lg:top-24">
+              <div className="mb-5 flex items-center gap-3">
+                {stepBadge(3)}
+                <h2 className="font-headline text-xl font-extrabold">Order Summary</h2>
+              </div>
               <div className="space-y-3 divide-y">
                 {cart.map((item) => (
-                  <div key={item.id} className="flex items-center gap-4 pt-3 first:pt-0">
+                  <div key={item.id} className="flex items-center gap-3 pt-3 first:pt-0">
                     <Image
                       src={item.images[0]}
                       alt={item.name}
                       width={64}
                       height={64}
-                      className="rounded-lg border"
+                      className="h-14 w-14 shrink-0 rounded-xl object-cover"
                       data-ai-hint="product photo"
                     />
-                    <div className="flex-grow">
-                      <p className="font-semibold text-sm">{item.name}</p>
+                    <div className="min-w-0 flex-grow">
+                      <p className="line-clamp-2 text-sm font-semibold leading-snug">{item.name}</p>
                       <p className="text-xs text-muted-foreground">
                         Qty: {item.quantity}
                       </p>
                     </div>
-                    <p className="font-semibold text-sm">₹{item.price * item.quantity}</p>
+                    <p className="shrink-0 text-sm font-bold">₹{item.price * item.quantity}</p>
                   </div>
                 ))}
               </div>
-              <div className="border-t mt-4 pt-4 space-y-2">
-                 <div className="flex justify-between text-sm">
-                    <span>Subtotal</span>
-                    <span>₹{totalAmount.toFixed(2)}</span>
+              <div className="mt-4 space-y-2 border-t pt-4">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="font-semibold">₹{totalAmount.toFixed(2)}</span>
                 </div>
-                 <div className="flex justify-between text-sm">
-                    <span>Shipping</span>
-                    <span>{shippingCost === 0 ? 'FREE' : `₹${shippingCost.toFixed(2)}`}</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Shipping</span>
+                  <span className="font-semibold">{shippingCost === 0 ? 'FREE' : `₹${shippingCost.toFixed(2)}`}</span>
                 </div>
-                 <div className="flex justify-between font-bold text-lg border-t pt-2 mt-2">
-                    <span>Total</span>
-                    <span>₹{grandTotal.toFixed(2)}</span>
+                <div className="mt-2 flex items-baseline justify-between border-t pt-3">
+                  <span className="font-bold">Total</span>
+                  <span className="font-headline text-2xl font-extrabold text-gold">₹{grandTotal.toFixed(2)}</span>
                 </div>
               </div>
-              <Button onClick={handlePayment} disabled={isProcessing} size="lg" className="w-full mt-6">
+              <Button onClick={handlePayment} disabled={isProcessing} size="lg" className="glow mt-6 w-full">
                 {isProcessing ? 'Processing...' : `Pay ₹${grandTotal.toFixed(2)}`}
               </Button>
-            </CardContent>
-          </Card>
+            </section>
+          </div>
         </div>
       </div>
     </div>

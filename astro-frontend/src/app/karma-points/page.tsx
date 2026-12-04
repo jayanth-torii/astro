@@ -1,10 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { PageHero } from '@/components/celestial/page-hero';
 import {
   Table,
   TableBody,
@@ -55,122 +49,132 @@ export default async function KarmaPointsPage() {
   }, 0);
 
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <div className="max-w-4xl mx-auto">
-        <header className="mb-8 text-center">
-          <div className="inline-flex items-center justify-center bg-primary/10 rounded-full p-4 mb-4">
-            <Gem className="h-12 w-12 text-primary" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-primary mb-2 font-headline">
-            Karma Points
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Get rewarded for your engagement on our platform.
-          </p>
-        </header>
+    <div>
+      <PageHero
+        eyebrow="Rewards"
+        title="Karma"
+        highlight="Points"
+        subtitle="Get rewarded for your engagement on our platform."
+        icon={Gem}
+      />
 
-        <Card className="mb-8 shadow-lg text-center">
-          <CardHeader>
-            <CardTitle className="text-xl text-muted-foreground font-semibold">
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        <div className="mx-auto max-w-4xl space-y-6 md:space-y-8">
+          {/* Balance hero */}
+          <section className="night relative isolate overflow-hidden rounded-[28px] p-6 text-center md:p-10">
+            <div className="aurora aurora-night" />
+            <div className="stars" />
+            <p className="text-sm font-semibold uppercase tracking-wider text-white/70">
               Your Current Balance
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-center gap-2">
-              <Gem className="h-10 w-10 text-primary" />
-              <p className="text-6xl font-bold">{currentBalance}</p>
+            </p>
+            <div className="mt-2 flex items-center justify-center gap-3">
+              <Gem className="h-9 w-9 text-primary md:h-11 md:w-11" aria-hidden="true" />
+              <p className="font-headline text-6xl font-extrabold leading-none text-gold md:text-7xl">{currentBalance}</p>
             </div>
-          </CardContent>
-        </Card>
+            <p className="mt-2 text-sm text-white/60">karma points</p>
+          </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>How to Earn Points</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-4">
-                {earningMethods.map((method, index) => (
-                  <li key={index} className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-secondary rounded-full">
-                        <method.icon className="w-5 h-5 text-secondary-foreground" />
-                      </div>
-                      <span className="font-medium">{method.text}</span>
-                    </div>
-                    <span className="font-bold text-primary">
-                      +{method.points}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Gift className="text-primary" /> Redeem Your Points
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-4">
-                {rewards.map((reward, index) => (
-                  <li key={index} className="flex items-center justify-between p-3 bg-secondary rounded-lg">
-                    <span className="font-medium">{reward.description}</span>
-                    <div className="flex items-center gap-1 font-bold text-primary">
-                      <Gem className="w-4 h-4" />
-                      <span>{reward.points}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
+          <section>
+            <h2 className="mb-3 font-headline text-xl font-bold md:mb-4 md:text-2xl">How to Earn Points</h2>
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+              {earningMethods.map((method, index) => (
+                <li key={index} className="m3-card flex min-w-0 flex-col gap-3 p-4">
+                  <span className="icon-tile h-11 w-11">
+                    <method.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold leading-snug">{method.text}</span>
+                  <span className="mt-auto font-headline text-xl font-extrabold text-[hsl(var(--gold-ink))]">
+                    +{method.points}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Transaction History</CardTitle>
-            <CardDescription>
+          <section className="m3-card p-4 md:p-6">
+            <h2 className="flex items-center gap-2 font-headline text-xl font-bold md:text-2xl">
+              <Gift className="h-6 w-6 text-primary" aria-hidden="true" /> Redeem Your Points
+            </h2>
+            <ul className="mt-4 grid gap-3 md:grid-cols-2">
+              {rewards.map((reward, index) => (
+                <li key={index} className="flex items-center justify-between gap-3 rounded-2xl bg-[hsl(var(--gold-soft))]/40 p-4">
+                  <span className="min-w-0 text-sm font-medium">{reward.description}</span>
+                  <div className="flex shrink-0 items-center gap-1 font-bold text-[hsl(var(--gold-ink))]">
+                    <Gem className="h-4 w-4" aria-hidden="true" />
+                    <span>{reward.points}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="m3-card p-4 md:p-6">
+            <h2 className="font-headline text-xl font-bold md:text-2xl">Transaction History</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               Keep track of all your points earned and spent.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Description</TableHead>
-                  <TableHead className="text-right">Points</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {karmaTransactions.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={3} className="text-center text-muted-foreground py-8">
-                      No karma transactions yet.
-                    </TableCell>
-                  </TableRow>
-                )}
-                {karmaTransactions.map((t) => (
-                  <TableRow key={t.id}>
-                    <TableCell className="text-muted-foreground">{t.date}</TableCell>
-                    <TableCell className="font-medium">{t.description}</TableCell>
-                    <TableCell
-                      className={`text-right font-bold ${
-                        t.type === 'earned'
-                          ? 'text-green-600'
-                          : 'text-red-600'
-                      }`}
-                    >
-                      {t.type === 'earned' ? '+' : '-'}{t.points}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+            </p>
+
+            {karmaTransactions.length === 0 ? (
+              <div className="mt-4 flex flex-col items-center rounded-2xl border border-dashed p-8 text-center">
+                <span className="icon-tile mb-3 h-11 w-11">
+                  <Gem className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <p className="text-sm text-muted-foreground">No karma transactions yet.</p>
+              </div>
+            ) : (
+              <>
+                {/* Phones: stacked cards */}
+                <ul className="mt-4 space-y-3 md:hidden">
+                  {karmaTransactions.map((t) => (
+                    <li key={t.id} className="flex items-center justify-between gap-3 rounded-2xl border p-4">
+                      <div className="min-w-0">
+                        <p className="break-words text-sm font-semibold">{t.description}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">{t.date}</p>
+                      </div>
+                      <span
+                        className={`shrink-0 text-base font-bold ${
+                          t.type === 'earned'
+                            ? 'text-emerald-700'
+                            : 'text-red-600'
+                        }`}
+                      >
+                        {t.type === 'earned' ? '+' : '-'}{t.points}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* md+: table */}
+                <Table className="mt-4 hidden md:table">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Date</TableHead>
+                      <TableHead>Description</TableHead>
+                      <TableHead className="text-right">Points</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {karmaTransactions.map((t) => (
+                      <TableRow key={t.id}>
+                        <TableCell className="text-muted-foreground">{t.date}</TableCell>
+                        <TableCell className="font-medium">{t.description}</TableCell>
+                        <TableCell
+                          className={`text-right font-bold ${
+                            t.type === 'earned'
+                              ? 'text-emerald-700'
+                              : 'text-red-600'
+                          }`}
+                        >
+                          {t.type === 'earned' ? '+' : '-'}{t.points}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </>
+            )}
+          </section>
+        </div>
       </div>
     </div>
   );

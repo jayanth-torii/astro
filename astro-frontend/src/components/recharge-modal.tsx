@@ -41,44 +41,48 @@ export function RechargeModal({ isOpen, onClose, astrologer }: RechargeModalProp
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md p-0 overflow-hidden bg-card">
-        <div className="p-4 space-y-4">
-            <div className="flex justify-between items-start">
-                <p className="font-semibold text-red-600 dark:text-red-500 text-sm leading-tight pr-4">
+      <DialogContent className="overflow-hidden p-0 sm:max-w-md">
+        <div className="space-y-4 p-5 md:p-6">
+            <div className="flex items-start justify-between">
+                <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 pr-4 text-sm font-semibold leading-snug text-amber-800">
                     Minimum balance of 5 minutes (₹ {minimumBalance}) is required to continue chat with {astrologer.name}.
                 </p>
-                <button onClick={onClose} className="p-1 rounded-full hover:bg-muted -mt-2 -mr-2">
+                <button onClick={onClose} className="-mr-2 -mt-2 rounded-full p-1 hover:bg-muted">
                     <span className="sr-only">Close</span>
                 </button>
             </div>
 
-            <h3 className="font-bold text-lg text-card-foreground">Recharge Now</h3>
-            <div className="flex items-center gap-2 bg-primary/10 text-primary text-xs p-2 rounded-md">
-                <Lightbulb className="h-4 w-4 shrink-0"/>
+            <h3 className="font-headline text-xl font-extrabold tracking-tight">
+                Recharge <span className="text-gold">Now</span>
+            </h3>
+            <div className="flex items-center gap-2 rounded-xl bg-[hsl(var(--gold-soft))]/60 p-3 text-sm text-[hsl(var(--gold-ink))]">
+                <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true"/>
                 <p>Tip: 90% of users recharge for 10 mins or more.</p>
             </div>
 
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4 pt-1 sm:grid-cols-4" role="group" aria-label="Recharge amount">
                 {rechargeOptions.map((option) => (
                     <div key={option.amount} className="relative">
-                        <button 
+                        <button
+                            type="button"
+                            aria-pressed={selectedAmount === option.amount}
                             onClick={() => setSelectedAmount(option.amount)}
                             className={cn(
-                                "w-full border rounded-lg p-3 text-center transition-colors h-full flex items-center justify-center font-semibold text-card-foreground",
-                                selectedAmount === option.amount 
-                                    ? 'border-primary bg-primary/20'
-                                    : 'border-border bg-card hover:border-primary/50'
+                                "press flex h-11 w-full items-center justify-center rounded-full border text-base font-semibold transition-colors",
+                                selectedAmount === option.amount
+                                    ? 'border-primary bg-primary text-primary-foreground'
+                                    : 'border-border bg-card text-card-foreground hover:border-primary/60 hover:bg-[hsl(var(--gold-soft))]/50'
                             )}
                         >
                            ₹{option.amount}
                         </button>
-                         <div className="absolute top-0 left-0 text-[10px] bg-primary text-primary-foreground px-1 py-0.5 rounded-tl-lg rounded-br-lg">
+                         <div className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[hsl(var(--night))] px-2 py-0.5 text-xs font-semibold leading-none text-white">
                             {option.extra}
                         </div>
                     </div>
                 ))}
             </div>
-             <Button onClick={handleProceedToPay} className="w-full h-11 text-lg font-bold">
+             <Button size="lg" onClick={handleProceedToPay} className="w-full font-bold">
                 Proceed to Pay
             </Button>
         </div>

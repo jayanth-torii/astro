@@ -1,7 +1,8 @@
 
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Star } from 'lucide-react';
+import { Quote, Star } from 'lucide-react';
+import { SectionHeader } from '@/components/celestial/section-header';
+import { cn } from '@/lib/utils';
 
 const reviews = [
   {
@@ -29,33 +30,37 @@ const reviews = [
 
 export function ReviewsSection() {
   return (
-    <section className="py-12 lg:py-20 bg-muted/30">
+    <section className="bg-muted/50 py-10 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline">What Our Customers Say</h2>
-          <p className="mt-2 text-lg text-muted-foreground">Real stories from our satisfied users.</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <SectionHeader
+          eyebrow="Testimonials"
+          title={<>What our <span className="text-gold">customers</span> say</>}
+          subtitle="Real stories from our satisfied users."
+        />
+        <div className="rail -mx-4 px-4 pb-2 [grid-auto-columns:85%] sm:[grid-auto-columns:60%] md:mx-0 md:grid-flow-row md:grid-cols-3 md:gap-6 md:px-0">
           {reviews.map((review, index) => (
-            <Card key={index} className="flex flex-col">
-              <CardContent className="p-6 flex-grow">
-                <p className="text-muted-foreground italic">"{review.review}"</p>
-              </CardContent>
-              <CardHeader className="p-6 pt-0 flex flex-row items-center gap-4">
-                <Avatar>
+            <figure key={index} className="m3-card flex h-full flex-col p-5 md:p-6">
+              <Quote className="h-8 w-8 text-primary" aria-hidden="true" />
+              <div className="mt-3 flex items-center gap-0.5" aria-label={`Rated ${review.rating} out of 5`}>
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={cn('h-4 w-4', i < review.rating ? 'fill-primary text-primary' : 'text-muted-foreground/40')}
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <blockquote className="mt-3 flex-grow text-[0.95rem] leading-relaxed text-foreground/85">
+                &ldquo;{review.review}&rdquo;
+              </blockquote>
+              <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
+                <Avatar className="h-11 w-11 ring-2 ring-primary ring-offset-2 ring-offset-card">
                   <AvatarImage src={review.avatar} alt={review.name} data-ai-hint={review.hint} />
                   <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <div className="flex-grow">
-                  <p className="font-semibold">{review.name}</p>
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'text-yellow-500 fill-yellow-500' : 'text-gray-300'}`} />
-                    ))}
-                  </div>
-                </div>
-              </CardHeader>
-            </Card>
+                <p className="font-semibold">{review.name}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

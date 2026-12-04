@@ -12,7 +12,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
 
   if (isChatPage) {
     // For the chat page, we want a full-screen layout with no header or footer
-    return <main className="h-screen">{children}</main>;
+    return <main className="h-[100dvh]">{children}</main>;
   }
 
   return (

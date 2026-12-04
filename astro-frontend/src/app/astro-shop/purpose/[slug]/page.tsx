@@ -1,6 +1,7 @@
 import { ProductCard } from '@/components/product-card';
 import { getProducts } from '@/lib/queries';
-import { ArrowLeft } from 'lucide-react';
+import { PackageSearch } from 'lucide-react';
+import { PageHero } from '@/components/celestial/page-hero';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { notFound } from 'next/navigation';
@@ -42,30 +43,33 @@ export default async function PurposePage({ params }: { params: Promise<{ slug: 
   );
 
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <div className="flex items-center mb-6">
-          <Link href="/astro-shop">
-              <Button variant="ghost" size="icon" className="mr-2">
-                  <ArrowLeft />
-              </Button>
-          </Link>
-          <h1 className="text-3xl font-bold font-headline">Shop by Purpose: {purposeName}</h1>
-      </div>
+    <div className="bg-background">
+      <PageHero
+        back="/astro-shop"
+        eyebrow="Shop by Purpose"
+        title={purposeName}
+        subtitle={`${filteredProducts.length} ${filteredProducts.length === 1 ? 'product' : 'products'}`}
+      />
 
-      {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16 text-muted-foreground">
-            <p className="text-lg">No products found for the purpose "{purposeName}".</p>
-            <Link href="/astro-shop" className="mt-4 inline-block">
-                <Button>Back to Shop</Button>
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-dashed p-8 text-center">
+            <span className="icon-tile mb-4 h-14 w-14">
+              <PackageSearch className="h-7 w-7" aria-hidden="true" />
+            </span>
+            <p className="text-base text-muted-foreground">No products found for the purpose "{purposeName}".</p>
+            <Link href="/astro-shop" className="mt-5 inline-block">
+              <Button>Back to Shop</Button>
             </Link>
-        </div>
-      )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

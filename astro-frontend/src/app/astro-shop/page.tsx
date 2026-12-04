@@ -1,9 +1,9 @@
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { ProductCard } from '@/components/product-card';
+import { PageHero } from '@/components/celestial/page-hero';
+import { SectionHeader } from '@/components/celestial/section-header';
 import { getProducts } from '@/lib/queries';
 import type { Product } from '@/lib/types';
 import {
@@ -13,6 +13,7 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
+  ShoppingBag,
 } from 'lucide-react';
 
 const categories = [
@@ -37,81 +38,77 @@ export default async function AstroShopPage() {
   const featuredProducts = (await getProducts()).slice(0, 6);
 
   return (
-    <div className="bg-muted/20">
-      <div className="container mx-auto py-8 px-4 md:px-6">
-        {/* Hero Section */}
-        <section className="mb-12">
-          <Card className="relative overflow-hidden group border-none shadow-lg">
+    <div className="bg-background">
+      <PageHero
+        eyebrow="Astro Shop"
+        title="Siddh From"
+        highlight="Kashi"
+        icon={ShoppingBag}
+        subtitle="with 11,000 Mahamrityunjay Jaap. Energized items for spiritual growth and well-being."
+      >
+        <a href="#featured" className="inline-block">
+          <Button size="lg">Shop Now</Button>
+        </a>
+      </PageHero>
+
+      <div className="container mx-auto px-4 pb-12 md:px-6 md:pb-20">
+        {/* Banner */}
+        <section className="mb-10 md:mb-16">
+          <div className="relative overflow-hidden rounded-[28px] border shadow-[var(--shadow-soft)]">
             <Image
               src="/mc.jpg"
               alt="Siddh From Kashi"
               width={1200}
               height={400}
-              className="object-cover w-full h-[250px] md:h-[400px] transition-transform duration-300"
+              className="h-[180px] w-full object-cover md:h-[360px]"
               data-ai-hint="spiritual products"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6 md:p-8 text-white">
-              <h1 className="text-3xl md:text-5xl font-bold mb-2 font-headline">
-                Siddh From Kashi
-              </h1>
-              <p className="mb-4 max-w-lg">
-                with 11,000 Mahamrityunjay Jaap. Energized items for spiritual growth and well-being.
-              </p>
-              <Button size="lg">Shop Now</Button>
-            </div>
-          </Card>
+          </div>
         </section>
 
         {/* Categories Section */}
-        <section className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 font-headline">
-            Shop by Category
-          </h2>
-          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        <section className="mb-10 md:mb-16">
+          <SectionHeader eyebrow="Browse" title={<>Shop by <span className="text-gold">Category</span></>} />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-5">
             {categories.map((category) => (
-              <Link href={category.href} key={category.name}>
-                <Card className="text-center hover:shadow-xl hover:border-primary transition-all duration-300 h-full flex flex-col justify-center items-center p-4 aspect-square">
-                  <div className="p-3 bg-primary/10 rounded-full mb-2">
-                    <category.icon className="w-8 h-8 text-primary" />
-                  </div>
-                  <p className="text-sm font-semibold">{category.name}</p>
-                </Card>
+              <Link href={category.href} key={category.name} className="m3-card-link press block">
+                <div className="m3-card flex h-full min-h-[4.5rem] items-center gap-3 p-3 md:flex-col md:justify-center md:gap-2 md:px-2 md:py-6 md:text-center">
+                  <span className="icon-tile h-10 w-10 shrink-0 md:h-14 md:w-14">
+                    <category.icon className="h-5 w-5 md:h-7 md:w-7" aria-hidden="true" />
+                  </span>
+                  <p className="min-w-0 text-sm font-bold leading-tight">{category.name}</p>
+                </div>
               </Link>
             ))}
           </div>
         </section>
 
         {/* Shop by Purpose Section */}
-        <section className="mb-12">
-           <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 font-headline">
-            Shop by Purpose
-          </h2>
-           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {purposes.map((purpose) => (
-                    <Link href={purpose.href} key={purpose.name} className="block">
-                        <Card className="flex items-center gap-4 p-4 hover:shadow-xl hover:border-primary transition-all duration-300">
-                           <div className="p-2 bg-primary/10 rounded-full">
-                                <purpose.icon className="w-6 h-6 text-primary"/>
-                           </div>
-                           <p className="font-semibold">{purpose.name}</p>
-                        </Card>
-                    </Link>
-                ))}
-           </div>
+        <section className="mb-10 md:mb-16">
+          <SectionHeader eyebrow="Intentions" title={<>Shop by <span className="text-gold">Purpose</span></>} />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            {purposes.map((purpose) => (
+              <Link href={purpose.href} key={purpose.name} className="m3-card-link press block">
+                <div className="m3-card flex h-full min-h-[4.5rem] items-center gap-3 p-3 md:gap-4 md:p-5">
+                  <span className="icon-tile h-10 w-10 shrink-0 md:h-12 md:w-12">
+                    <purpose.icon className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
+                  </span>
+                  <p className="min-w-0 break-words text-sm font-bold leading-snug md:text-base">{purpose.name}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* Featured Products */}
-        <section>
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl md:text-3xl font-bold font-headline">
-              Featured Products
-            </h2>
-            <Button variant="ghost">
-              View All <ArrowRight className="ml-2 h-4 w-4" />
+        <section id="featured" className="scroll-mt-24">
+          <div className="flex items-end justify-between gap-4">
+            <SectionHeader align="left" eyebrow="Handpicked" title={<>Featured <span className="text-gold">Products</span></>} />
+            <Button variant="ghost" className="mb-6 shrink-0 font-bold text-[hsl(var(--gold-ink))] md:mb-8">
+              View All <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
             {featuredProducts.map((product: Product) => (
               <ProductCard key={product.id} product={product} />
             ))}

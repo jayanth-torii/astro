@@ -1,5 +1,5 @@
-
 import { Users, Star, Award, Heart } from 'lucide-react';
+import { SectionHeader } from '@/components/celestial/section-header';
 
 const stats = [
   { value: '10M+', label: 'Happy Customers', icon: Heart },
@@ -10,18 +10,22 @@ const stats = [
 
 export function TrustedBySection() {
   return (
-    <section className="py-12 lg:py-20 bg-footer text-footer-foreground">
+    <section className="relative isolate overflow-hidden py-10 md:py-20">
+      <div className="aurora" />
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline">Trusted by Millions</h2>
-          <p className="mt-2 text-lg text-footer-foreground/80">Our numbers speak for themselves</p>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <SectionHeader
+          eyebrow="Our community"
+          title={<>Trusted by <span className="text-gold">Millions</span></>}
+          subtitle="Our numbers speak for themselves"
+        />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
           {stats.map((stat, index) => (
-            <div key={index} className="bg-card p-6 rounded-lg text-center shadow-lg flex flex-col items-center justify-center">
-              <stat.icon className="w-10 h-10 text-primary mb-4" />
-              <p className="text-4xl md:text-5xl font-bold text-primary">{stat.value}</p>
-              <p className="mt-2 text-sm md:text-base text-card-foreground/90">{stat.label}</p>
+            <div key={index} className="glass flex flex-col items-center justify-center rounded-2xl p-4 text-center md:p-6">
+              <span className="icon-tile mb-3 h-11 w-11 md:h-14 md:w-14">
+                <stat.icon className="h-6 w-6 md:h-7 md:w-7" aria-hidden="true" />
+              </span>
+              <p className="text-gold font-headline text-3xl font-extrabold leading-none md:text-5xl">{stat.value}</p>
+              <p className="mt-2 text-sm font-medium text-muted-foreground md:text-base">{stat.label}</p>
             </div>
           ))}
         </div>

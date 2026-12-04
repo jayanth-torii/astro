@@ -7,16 +7,15 @@ import type { KundliMatchingOutput } from '@/ai/flows/kundli-matching';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, HeartHandshake, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Loader2, HeartHandshake, ShieldAlert, ShieldCheck, Sparkles, ListChecks, ScrollText, User } from 'lucide-react';
 import { ReportDisplay } from '@/components/tools/report-display';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" size="lg" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Matching...
@@ -36,20 +35,17 @@ const initialState: FormState = {
 
 function ResultDisplay({ result }: { result: KundliMatchingOutput }) {
     const scorePercentage = (result.totalScore / 36) * 100;
+    const doshaClear = result.mangalDoshaAnalysis.isCancelled || (!result.mangalDoshaAnalysis.boyHasDosha && !result.mangalDoshaAnalysis.girlHasDosha);
 
     return (
         <ReportDisplay title="Kundli Matching Report" fileName="kundli-matching-report">
-            <div className="space-y-6">
-                <Card className="bg-primary/5 border-primary/20">
-                    <CardHeader>
-                        <CardTitle className="text-center text-primary font-headline">Compatibility Score</CardTitle>
-                        <CardDescription className="text-center">{result.compatibilityMessage}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="text-center">
-                        <div className="relative w-40 h-40 mx-auto flex items-center justify-center">
-                            <svg className="w-full h-full" viewBox="0 0 36 36">
+            <div className="space-y-4 md:space-y-6">
+                <div className="rounded-2xl border bg-[hsl(var(--gold-soft))]/40 p-5 md:p-8">
+                    <div className="flex flex-col items-center gap-6 text-center md:flex-row md:text-left">
+                        <div className="relative flex h-40 w-40 shrink-0 items-center justify-center">
+                            <svg className="h-full w-full" viewBox="0 0 36 36">
                                 <path
-                                    className="text-primary/10 stroke-current"
+                                    className="text-primary/15 stroke-current"
                                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                     fill="none"
                                     strokeWidth="3"
@@ -65,18 +61,24 @@ function ResultDisplay({ result }: { result: KundliMatchingOutput }) {
                                 />
                             </svg>
                             <div className="absolute text-center">
-                                <span className="text-4xl font-bold text-primary">{result.totalScore}</span>
-                                <span className="text-lg text-muted-foreground">/ 36</span>
+                                <span className="font-headline text-4xl font-extrabold text-gold">{result.totalScore}</span>
+                                <span className="text-lg text-muted-foreground"> / 36</span>
                             </div>
                         </div>
-                    </CardContent>
-                </Card>
+                        <div className="min-w-0">
+                            <p className="eyebrow justify-center md:justify-start">
+                                <Sparkles className="h-3.5 w-3.5" /> Compatibility Score
+                            </p>
+                            <p className="mt-2 break-words text-base leading-relaxed text-muted-foreground md:text-lg">{result.compatibilityMessage}</p>
+                        </div>
+                    </div>
+                </div>
 
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Ashtakoota Milan Details</CardTitle>
-                    </CardHeader>
-                    <CardContent>
+                <section className="m3-card p-4 md:p-6">
+                    <h3 className="eyebrow">
+                        <ListChecks className="h-3.5 w-3.5" /> Ashtakoota Milan Details
+                    </h3>
+                    <div className="mt-3">
                         <Table>
                             <TableHeader>
                                 <TableRow>
@@ -87,39 +89,50 @@ function ResultDisplay({ result }: { result: KundliMatchingOutput }) {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {result.kootaScores.map((k) => (
-                                    <TableRow key={k.name}>
-                                        <TableCell className="font-medium">{k.name}</TableCell>
-                                        <TableCell>{k.boyKoota}</TableCell>
-                                        <TableCell>{k.girlKoota}</TableCell>
-                                        <TableCell className="text-right font-semibold">{k.receivedPoints} / {k.totalPoints}</TableCell>
-                                    </TableRow>
-                                ))}
+                                {result.kootaScores.map((k) => {
+                                    const strong = k.totalPoints > 0 && k.receivedPoints * 2 >= k.totalPoints;
+                                    return (
+                                        <TableRow key={k.name}>
+                                            <TableCell className="font-medium">{k.name}</TableCell>
+                                            <TableCell>{k.boyKoota}</TableCell>
+                                            <TableCell>{k.girlKoota}</TableCell>
+                                            <TableCell className="text-right">
+                                                <span
+                                                    className={strong
+                                                        ? 'inline-block whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-emerald-700'
+                                                        : 'inline-block whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-800'}
+                                                >
+                                                    {k.receivedPoints} / {k.totalPoints}
+                                                </span>
+                                            </TableCell>
+                                        </TableRow>
+                                    );
+                                })}
                             </TableBody>
                         </Table>
-                    </CardContent>
-                </Card>
+                    </div>
+                </section>
 
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                            {result.mangalDoshaAnalysis.isCancelled || (!result.mangalDoshaAnalysis.boyHasDosha && !result.mangalDoshaAnalysis.girlHasDosha) ? <ShieldCheck className="text-green-500" /> : <ShieldAlert className="text-red-500" />}
+                <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+                    <section
+                        className={doshaClear
+                            ? 'rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-700 md:p-6'
+                            : 'rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-800 md:p-6'}
+                    >
+                        <h3 className="flex items-center gap-2 font-headline text-lg font-bold">
+                            {doshaClear ? <ShieldCheck className="h-5 w-5" /> : <ShieldAlert className="h-5 w-5" />}
                             Mangal Dosha Analysis
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground whitespace-pre-wrap">{result.mangalDoshaAnalysis.conclusion}</p>
-                    </CardContent>
-                </Card>
-                
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Final Conclusion</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground whitespace-pre-wrap">{result.conclusion}</p>
-                    </CardContent>
-                </Card>
+                        </h3>
+                        <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed">{result.mangalDoshaAnalysis.conclusion}</p>
+                    </section>
+
+                    <section className="m3-card p-4 md:p-6">
+                        <h3 className="eyebrow">
+                            <ScrollText className="h-3.5 w-3.5" /> Final Conclusion
+                        </h3>
+                        <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">{result.conclusion}</p>
+                    </section>
+                </div>
             </div>
         </ReportDisplay>
     )
@@ -142,53 +155,51 @@ export function KundliMatchingForm() {
 
   return (
     <div>
-      <form ref={formRef} action={formAction} className="space-y-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <form ref={formRef} action={formAction} className="space-y-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
           {/* Boy's Details */}
-          <div className="space-y-4 p-4 border rounded-lg">
-            <h3 className="text-lg font-semibold text-primary">Boy's Details</h3>
+          <div className="m3-card space-y-4 p-4 md:p-5">
+            <h3 className="eyebrow"><User className="h-3.5 w-3.5" /> Boy&apos;s Details</h3>
             <div className="space-y-2">
-              <Label htmlFor="boyName">Name</Label>
+              <Label className="text-sm font-semibold" htmlFor="boyName">Name</Label>
               <Input id="boyName" name="boyName" type="text" placeholder="e.g., Ram" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="boyBirthDate">Birth Date</Label>
+              <Label className="text-sm font-semibold" htmlFor="boyBirthDate">Birth Date</Label>
               <Input id="boyBirthDate" name="boyBirthDate" type="date" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="boyBirthTime">Birth Time</Label>
+              <Label className="text-sm font-semibold" htmlFor="boyBirthTime">Birth Time</Label>
               <Input id="boyBirthTime" name="boyBirthTime" type="time" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="boyBirthLocation">Birth Location</Label>
+              <Label className="text-sm font-semibold" htmlFor="boyBirthLocation">Birth Location</Label>
               <Input id="boyBirthLocation" name="boyBirthLocation" type="text" placeholder="e.g., Ayodhya, India" required />
             </div>
           </div>
           {/* Girl's Details */}
-          <div className="space-y-4 p-4 border rounded-lg">
-            <h3 className="text-lg font-semibold text-primary">Girl's Details</h3>
+          <div className="m3-card space-y-4 p-4 md:p-5">
+            <h3 className="eyebrow"><User className="h-3.5 w-3.5" /> Girl&apos;s Details</h3>
             <div className="space-y-2">
-              <Label htmlFor="girlName">Name</Label>
+              <Label className="text-sm font-semibold" htmlFor="girlName">Name</Label>
               <Input id="girlName" name="girlName" type="text" placeholder="e.g., Sita" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="girlBirthDate">Birth Date</Label>
+              <Label className="text-sm font-semibold" htmlFor="girlBirthDate">Birth Date</Label>
               <Input id="girlBirthDate" name="girlBirthDate" type="date" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="girlBirthTime">Birth Time</Label>
+              <Label className="text-sm font-semibold" htmlFor="girlBirthTime">Birth Time</Label>
               <Input id="girlBirthTime" name="girlBirthTime" type="time" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="girlBirthLocation">Birth Location</Label>
+              <Label className="text-sm font-semibold" htmlFor="girlBirthLocation">Birth Location</Label>
               <Input id="girlBirthLocation" name="girlBirthLocation" type="text" placeholder="e.g., Janakpur, Nepal" required />
             </div>
           </div>
         </div>
-        <div className="flex justify-center">
-            <div className="w-full md:w-1/3">
-                <SubmitButton />
-            </div>
+        <div className="mx-auto w-full md:max-w-sm">
+          <SubmitButton />
         </div>
       </form>
       {state.result && <ResultDisplay result={state.result} />}

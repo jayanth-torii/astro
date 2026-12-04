@@ -6,10 +6,9 @@ import { zodiacCompatibilityAction, type FormState } from '@/app/tools/zodiac-co
 import type { ZodiacCompatibilityOutput } from '@/ai/flows/zodiac-compatibility';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Heart, Handshake, Briefcase } from 'lucide-react';
+import { Loader2, Heart, Handshake, Briefcase, Sparkles } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ReportDisplay } from '@/components/tools/report-display';
 
@@ -21,7 +20,7 @@ const zodiacSigns = [
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" size="lg" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Checking...
@@ -41,76 +40,64 @@ const initialState: FormState = {
 
 function ResultDisplay({ result, inputSigns }: { result: ZodiacCompatibilityOutput, inputSigns: { sign1: string, sign2: string } }) {
     const scorePercentage = result.score;
-    let scoreColor = 'text-green-500';
-    if (scorePercentage < 70) scoreColor = 'text-yellow-500';
-    if (scorePercentage < 40) scoreColor = 'text-red-500';
+    let scoreColor = 'text-emerald-600 dark:text-emerald-400';
+    if (scorePercentage < 70) scoreColor = 'text-primary';
+    if (scorePercentage < 40) scoreColor = 'text-amber-600 dark:text-amber-400';
+
+    const sections = [
+        { value: 'love', icon: Heart, title: 'Love & Romance', text: result.love },
+        { value: 'friendship', icon: Handshake, title: 'Friendship', text: result.friendship },
+        { value: 'communication', icon: Briefcase, title: 'Communication & Work', text: result.communication },
+    ];
 
     return (
         <ReportDisplay title={`Compatibility Report: ${inputSigns.sign1} & ${inputSigns.sign2}`} fileName={`${inputSigns.sign1}-${inputSigns.sign2}-compatibility`}>
-            <div className="space-y-6">
-                <Card className="bg-primary/5 border-primary/20">
-                    <CardHeader>
-                        <CardTitle className="text-center text-primary font-headline">
-                            {inputSigns.sign1} &amp; {inputSigns.sign2}
-                        </CardTitle>
-                        <CardDescription className="text-center">Overall Compatibility Score</CardDescription>
-                    </CardHeader>
-                    <CardContent className="text-center">
-                        <div className="relative w-40 h-40 mx-auto flex items-center justify-center">
-                            <svg className="w-full h-full" viewBox="0 0 36 36">
-                                <path
-                                    className="text-primary/10 stroke-current"
-                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                                    fill="none"
-                                    strokeWidth="3"
-                                />
-                                <path
-                                    className={`${scoreColor} stroke-current`}
-                                    strokeDasharray={`${scorePercentage}, 100`}
-                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                                    fill="none"
-                                    strokeLinecap="round"
-                                    strokeWidth="3"
-                                    transform="rotate(-90 18 18)"
-                                />
-                            </svg>
-                            <div className={`absolute text-center ${scoreColor}`}>
-                                <span className="text-4xl font-bold">{result.score}</span>
-                                <span className="text-lg">/100</span>
-                            </div>
+            <div className="m3-card space-y-6 p-5 md:p-6">
+                <div className="flex flex-col items-center text-center">
+                    <p className="eyebrow">
+                        <Sparkles className="h-3.5 w-3.5" /> Overall Compatibility Score
+                    </p>
+                    <p className="mt-2 break-words font-headline text-2xl font-extrabold md:text-3xl">
+                        {inputSigns.sign1} <span className="text-gold">&amp;</span> {inputSigns.sign2}
+                    </p>
+                    <div className="relative mx-auto mt-4 flex h-40 w-40 items-center justify-center">
+                        <svg className="h-full w-full" viewBox="0 0 36 36">
+                            <path
+                                className="text-[hsl(var(--gold-soft))] stroke-current"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none"
+                                strokeWidth="3"
+                            />
+                            <path
+                                className={`${scoreColor} stroke-current`}
+                                strokeDasharray={`${scorePercentage}, 100`}
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none"
+                                strokeLinecap="round"
+                                strokeWidth="3"
+                                transform="rotate(-90 18 18)"
+                            />
+                        </svg>
+                        <div className="absolute text-center">
+                            <span className="font-headline text-4xl font-extrabold text-gold">{result.score}</span>
+                            <span className="text-lg font-semibold text-muted-foreground">/100</span>
                         </div>
-                         <p className="text-muted-foreground mt-4 text-sm max-w-md mx-auto">{result.summary}</p>
-                    </CardContent>
-                </Card>
+                    </div>
+                    <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{result.summary}</p>
+                </div>
 
                 <Accordion type="single" collapsible defaultValue="love" className="w-full">
-                    <AccordionItem value="love">
-                        <AccordionTrigger>
-                            <div className="flex items-center gap-3">
-                                <Heart className="text-red-500"/>
-                                <span className="font-semibold text-lg">Love & Romance</span>
-                            </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground p-2">{result.love}</AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="friendship">
-                        <AccordionTrigger>
-                            <div className="flex items-center gap-3">
-                                <Handshake className="text-blue-500"/>
-                                 <span className="font-semibold text-lg">Friendship</span>
-                            </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground p-2">{result.friendship}</AccordionContent>
-                    </AccordionItem>
-                     <AccordionItem value="communication">
-                        <AccordionTrigger>
-                            <div className="flex items-center gap-3">
-                                <Briefcase className="text-gray-500"/>
-                                 <span className="font-semibold text-lg">Communication & Work</span>
-                            </div>
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground p-2">{result.communication}</AccordionContent>
-                    </AccordionItem>
+                    {sections.map(({ value, icon: Icon, title, text }) => (
+                        <AccordionItem key={value} value={value}>
+                            <AccordionTrigger className="min-h-11 text-left">
+                                <span className="flex items-center gap-3">
+                                    <span className="icon-tile h-9 w-9 shrink-0"><Icon className="h-5 w-5" /></span>
+                                    <span className="text-base font-semibold md:text-lg">{title}</span>
+                                </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="text-sm leading-relaxed text-foreground/85 md:text-base">{text}</AccordionContent>
+                        </AccordionItem>
+                    ))}
                 </Accordion>
             </div>
         </ReportDisplay>
@@ -136,7 +123,7 @@ export function ZodiacCompatibilityForm() {
       <form action={formAction} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label htmlFor="sign1">First Sign</Label>
+            <Label htmlFor="sign1" className="text-sm font-semibold">First Sign</Label>
             <Select name="sign1" required>
                 <SelectTrigger id="sign1">
                     <SelectValue placeholder="Select a sign" />
@@ -149,7 +136,7 @@ export function ZodiacCompatibilityForm() {
             </Select>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="sign2">Second Sign</Label>
+            <Label htmlFor="sign2" className="text-sm font-semibold">Second Sign</Label>
              <Select name="sign2" required>
                 <SelectTrigger id="sign2">
                     <SelectValue placeholder="Select a sign" />
@@ -162,11 +149,7 @@ export function ZodiacCompatibilityForm() {
             </Select>
           </div>
         </div>
-        <div className="flex justify-center pt-4">
-            <div className="w-full md:w-1/2">
-                <SubmitButton />
-            </div>
-        </div>
+        <SubmitButton />
       </form>
       {state.result && state.inputSigns && <ResultDisplay result={state.result} inputSigns={state.inputSigns} />}
     </div>

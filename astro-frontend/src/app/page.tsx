@@ -21,6 +21,7 @@ import {
 import { getAstrologers } from '@/lib/queries';
 import { AstrologerCard } from '@/components/astrologer-card';
 import Image from 'next/image';
+import { SectionHeader } from '@/components/celestial/section-header';
 import { HeroCarousel } from '@/components/home/hero-carousel';
 import { IntroVideo } from '@/components/home/intro-video';
 
@@ -104,28 +105,6 @@ const zodiac = [
   { slug: 'aquarius', name: 'Aquarius', symbol: '♒' },
   { slug: 'pisces', name: 'Pisces', symbol: '♓' },
 ];
-
-function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-  align = 'center',
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  subtitle?: string;
-  align?: 'center' | 'left';
-}) {
-  return (
-    <div className={align === 'center' ? 'mx-auto mb-8 max-w-2xl text-center md:mb-12' : 'mb-6 md:mb-8'}>
-      <p className="eyebrow">
-        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> {eyebrow}
-      </p>
-      <h2 className="mt-2 font-headline text-[1.7rem] font-extrabold leading-tight tracking-tight md:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-3 text-base text-muted-foreground md:text-lg">{subtitle}</p>}
-    </div>
-  );
-}
 
 export const dynamic = 'force-dynamic';
 

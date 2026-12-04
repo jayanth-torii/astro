@@ -14,9 +14,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Calculator } from 'lucide-react';
+import { Loader2, Calculator, Sparkles } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ReportDisplay } from '@/components/tools/report-display';
 
@@ -24,7 +23,7 @@ import { ReportDisplay } from '@/components/tools/report-display';
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" size="lg" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Calculating...
@@ -36,6 +35,26 @@ function SubmitButton() {
       )}
     </Button>
   );
+}
+
+/** Result panel: eyebrow label, optional subject line, then the number in large gold. */
+function NumberResult({ label, subject, value }: { label: string; subject?: string; value: number }) {
+    return (
+        <div className="m3-card flex flex-col items-center p-6 text-center md:p-8">
+            <p className="eyebrow">
+                <Sparkles className="h-3.5 w-3.5" /> {label}
+            </p>
+            {subject && (
+                <>
+                    <p className="mt-3 text-sm text-muted-foreground">The Name Number for</p>
+                    <p className="max-w-full break-words text-lg font-semibold">{subject}</p>
+                </>
+            )}
+            <div className="glow mt-4 grid h-28 w-28 place-items-center rounded-full bg-[hsl(var(--gold-soft))]/60">
+                <span className="font-headline text-6xl font-extrabold text-gold">{value}</span>
+            </div>
+        </div>
+    );
 }
 
 // Name Number Form
@@ -54,25 +73,14 @@ function NameNumberForm() {
         <div>
             <form action={formAction} className="space-y-4">
                 <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
+                    <Label htmlFor="name" className="text-sm font-semibold">Full Name</Label>
                     <Input id="name" name="name" type="text" placeholder="E.g., John Smith" required />
                 </div>
                 <SubmitButton />
             </form>
             {state.nameNumber !== undefined && state.name && (
                 <ReportDisplay title={`Name Number for ${state.name}`} fileName="name-number-report">
-                    <Card className="mt-6 bg-primary/5">
-                        <CardHeader>
-                            <CardTitle className="text-center text-primary font-headline">Name Number</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-6 text-center">
-                            <p className="text-sm font-medium text-muted-foreground">The Name Number for</p>
-                            <p className="text-lg font-semibold">{state.name}</p>
-                            <div className="my-4">
-                                <div className="text-7xl font-bold text-primary">{state.nameNumber}</div>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <NumberResult label="Name Number" subject={state.name} value={state.nameNumber} />
                 </ReportDisplay>
             )}
         </div>
@@ -95,23 +103,14 @@ function DestinyNumberForm() {
         <div>
             <form action={formAction} className="space-y-4">
                 <div className="space-y-2">
-                    <Label htmlFor="birthDate_destiny">Date of Birth</Label>
+                    <Label htmlFor="birthDate_destiny" className="text-sm font-semibold">Date of Birth</Label>
                     <Input id="birthDate_destiny" name="birthDate" type="date" required max={new Date().toISOString().split("T")[0]} />
                 </div>
                 <SubmitButton />
             </form>
             {state.destinyNumber !== undefined && (
                 <ReportDisplay title="Destiny Number Report" fileName="destiny-number-report">
-                    <Card className="mt-6 bg-primary/5">
-                         <CardHeader>
-                            <CardTitle className="text-center text-primary font-headline">Destiny Number</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-6 text-center">
-                            <div className="my-4">
-                                <div className="text-7xl font-bold text-primary">{state.destinyNumber}</div>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <NumberResult label="Destiny Number" value={state.destinyNumber} />
                 </ReportDisplay>
             )}
         </div>
@@ -135,23 +134,14 @@ function PsychicNumberForm() {
         <div>
             <form action={formAction} className="space-y-4">
                 <div className="space-y-2">
-                    <Label htmlFor="birthDate_psychic">Date of Birth</Label>
+                    <Label htmlFor="birthDate_psychic" className="text-sm font-semibold">Date of Birth</Label>
                     <Input id="birthDate_psychic" name="birthDate" type="date" required max={new Date().toISOString().split("T")[0]} />
                 </div>
                 <SubmitButton />
             </form>
             {state.psychicNumber !== undefined && (
                 <ReportDisplay title="Psychic Number (Moolank) Report" fileName="psychic-number-report">
-                    <Card className="mt-6 bg-primary/5">
-                         <CardHeader>
-                            <CardTitle className="text-center text-primary font-headline">Psychic Number (Moolank)</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-6 text-center">
-                            <div className="my-4">
-                                <div className="text-7xl font-bold text-primary">{state.psychicNumber}</div>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <NumberResult label="Psychic Number (Moolank)" value={state.psychicNumber} />
                 </ReportDisplay>
             )}
         </div>
@@ -167,21 +157,21 @@ export function NumerologyCalculatorForm() {
         <TabsTrigger value="psychic">Moolank</TabsTrigger>
       </TabsList>
       <TabsContent value="name" className="mt-6">
-        <CardDescription className="text-center mb-4">
+        <p className="mb-4 text-center text-sm text-muted-foreground">
             Calculate your Name Number based on Pythagorean numerology.
-        </CardDescription>
+        </p>
         <NameNumberForm />
       </TabsContent>
       <TabsContent value="destiny" className="mt-6">
-        <CardDescription className="text-center mb-4">
+        <p className="mb-4 text-center text-sm text-muted-foreground">
             Your Destiny Number, from your full date of birth.
-        </CardDescription>
+        </p>
         <DestinyNumberForm />
       </TabsContent>
       <TabsContent value="psychic" className="mt-6">
-        <CardDescription className="text-center mb-4">
+        <p className="mb-4 text-center text-sm text-muted-foreground">
             Your Psychic Number (Moolank), from your day of birth.
-        </CardDescription>
+        </p>
         <PsychicNumberForm />
       </TabsContent>
     </Tabs>

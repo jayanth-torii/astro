@@ -35,35 +35,39 @@ export function AddToCartModal({ isOpen, onClose, product }: AddToCartModalProps
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <CheckCircle className="h-6 w-6 text-green-500" />
+          <DialogTitle className="flex items-center gap-3 font-headline text-xl font-extrabold">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+              <CheckCircle className="h-6 w-6" />
+            </span>
             <span>Successfully Added to Cart</span>
           </DialogTitle>
         </DialogHeader>
-        <div className="py-4">
-          <div className="flex items-center gap-4">
+        <div className="py-2">
+          <div className="m3-card flex items-center gap-4 p-3">
             <Image
               src={product.images[0]}
               alt={product.name}
               width={80}
               height={80}
-              className="rounded-lg border"
+              className="h-20 w-20 shrink-0 rounded-xl object-cover"
               data-ai-hint="product photo"
             />
-            <div>
-              <p className="font-semibold">{product.name}</p>
-              <p className="text-sm text-muted-foreground">1 x ₹{product.price}</p>
+            <div className="min-w-0">
+              <p className="line-clamp-2 font-semibold leading-snug">{product.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                1 x <span className="font-bold text-[hsl(var(--gold-ink))]">₹{product.price}</span>
+              </p>
             </div>
           </div>
-          <div className="mt-4 flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 text-sm p-3 rounded-lg">
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300">
             <Gift className="h-5 w-5 shrink-0" />
             <p>Congratulations! You get a FREE surprise gift with this order.</p>
           </div>
-          <div className="mt-2 text-xs text-center text-muted-foreground">
+          <div className="mt-3 text-center text-xs text-muted-foreground">
             ✓ 7 Day Return/Exchange Policy
           </div>
         </div>
-        <DialogFooter className="grid grid-cols-2 gap-2">
+        <DialogFooter className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:space-x-0">
           <DialogClose asChild>
             <Button variant="outline">Continue Shopping</Button>
           </DialogClose>
