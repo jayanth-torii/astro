@@ -38,6 +38,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4)$).*)',
+    // Crawler files (sitemap, robots, manifest, Google verification) never go through auth.
+    '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|manifest.webmanifest|google[0-9a-f]+\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|ico|jfif)$).*)',
   ],
 };

@@ -38,8 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  // Products come from the backend API; if it is down the sitemap still serves the rest.
-  const products = await getProducts().catch(() => []);
+  // Products come from the backend API. Cap the wait at 5s so a cold or down backend can never make
+  // Google's sitemap fetch time out ("General HTTP error"); the static pages are always served.
+  const products = await Promise.race([
+    getProducts().catch(() => []),
+    new Promise<Awaited<ReturnType<typeof getProducts>>>((resolve) => setTimeout(() => resolve([]), 5000)),
+  ]);
   const categories = [...new Set(products.map((p) => slugify(p.category)))];
 
   const categoryPages: MetadataRoute.Sitemap = categories.map((slug) => ({
